@@ -1,0 +1,884 @@
+
+Bun 1.4.4: round 1 of 3
+Bun 1.4.4       flat valid                  69.2 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       flat valid                  68.1 ns  Ajv compiled (allErrors)
+Bun 1.4.4       flat valid                  51.8 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       flat valid                 550.4 ns  Zod 4 safeParse
+Bun 1.4.4       flat valid                 271.4 ns  Valibot safeParse
+Bun 1.4.4       flat valid                  2600 ns  ArkType
+Bun 1.4.4       flat valid                 711.4 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       flat valid                  6758 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       flat valid                  2928 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       flat valid                 268.3 ns  afora blueprint.safeParse
+Bun 1.4.4       flat valid                 267.1 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       flat valid                 585.2 ns  afora Record.safeParse
+Bun 1.4.4       flat valid                 462.7 ns  afora Subclass.safeParse
+Bun 1.4.4       flat valid                 876.5 ns  afora Entity.safeParse
+Bun 1.4.4       flat valid                 729.5 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       flat valid                 891.9 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       flat invalid                3424 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       flat invalid               142.0 ns  Ajv compiled (allErrors)
+Bun 1.4.4       flat invalid               843.8 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       flat invalid               799.5 ns  Zod 4 safeParse
+Bun 1.4.4       flat invalid               618.9 ns  Valibot safeParse
+Bun 1.4.4       flat invalid                9044 ns  ArkType
+Bun 1.4.4       flat invalid                1335 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       flat invalid               25076 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       flat invalid                5411 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       flat invalid               618.1 ns  afora blueprint.safeParse
+Bun 1.4.4       flat invalid               685.1 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       flat invalid                1106 ns  afora Record.safeParse
+Bun 1.4.4       flat invalid                2199 ns  afora Subclass.safeParse
+Bun 1.4.4       flat invalid                1534 ns  afora Entity.safeParse
+Bun 1.4.4       flat invalid                1442 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       flat invalid                4067 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       api-payload valid          724.5 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       api-payload valid          805.2 ns  Ajv compiled (allErrors)
+Bun 1.4.4       api-payload valid           1248 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       api-payload valid           5268 ns  Zod 4 safeParse
+Bun 1.4.4       api-payload valid           2031 ns  Valibot safeParse
+Bun 1.4.4       api-payload valid          21686 ns  ArkType
+Bun 1.4.4       api-payload valid           5773 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       api-payload valid          89457 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       api-payload valid          20319 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       api-payload valid           1490 ns  afora blueprint.safeParse
+Bun 1.4.4       api-payload valid           1529 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       api-payload valid           4076 ns  afora Record.safeParse
+Bun 1.4.4       api-payload valid           3199 ns  afora Subclass.safeParse
+Bun 1.4.4       api-payload valid           3164 ns  afora Entity.safeParse
+Bun 1.4.4       api-payload valid           4558 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       api-payload valid           2594 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       api-payload invalid        19895 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       api-payload invalid        608.2 ns  Ajv compiled (allErrors)
+Bun 1.4.4       api-payload invalid         4000 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       api-payload invalid         7836 ns  Zod 4 safeParse
+Bun 1.4.4       api-payload invalid         3459 ns  Valibot safeParse
+Bun 1.4.4       api-payload invalid        35958 ns  ArkType
+Bun 1.4.4       api-payload invalid         9016 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       api-payload invalid       143771 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       api-payload invalid        27573 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       api-payload invalid         2810 ns  afora blueprint.safeParse
+Bun 1.4.4       api-payload invalid         2773 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       api-payload invalid         3539 ns  afora Record.safeParse
+Bun 1.4.4       api-payload invalid         4286 ns  afora Subclass.safeParse
+Bun 1.4.4       api-payload invalid         4307 ns  afora Entity.safeParse
+Bun 1.4.4       api-payload invalid         4486 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       api-payload invalid         9797 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       no-transform valid          67.6 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       no-transform valid          88.0 ns  Ajv compiled (allErrors)
+Bun 1.4.4       no-transform valid          74.4 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       no-transform valid         475.2 ns  Zod 4 safeParse
+Bun 1.4.4       no-transform valid         194.0 ns  Valibot safeParse
+Bun 1.4.4       no-transform valid          53.6 ns  ArkType
+Bun 1.4.4       no-transform valid         331.0 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       no-transform valid          7807 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       no-transform valid          2770 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       no-transform valid         106.1 ns  afora blueprint.safeParse
+Bun 1.4.4       no-transform valid         106.1 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       no-transform valid         335.7 ns  afora Record.safeParse
+Bun 1.4.4       no-transform valid         278.8 ns  afora Subclass.safeParse
+Bun 1.4.4       no-transform valid         613.0 ns  afora Entity.safeParse
+Bun 1.4.4       no-transform valid         513.8 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       no-transform valid         310.0 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       no-transform invalid        4363 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       no-transform invalid       151.4 ns  Ajv compiled (allErrors)
+Bun 1.4.4       no-transform invalid       849.2 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       no-transform invalid       781.8 ns  Zod 4 safeParse
+Bun 1.4.4       no-transform invalid       556.1 ns  Valibot safeParse
+Bun 1.4.4       no-transform invalid        6976 ns  ArkType
+Bun 1.4.4       no-transform invalid        1005 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       no-transform invalid       25278 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       no-transform invalid        4997 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       no-transform invalid       759.9 ns  afora blueprint.safeParse
+Bun 1.4.4       no-transform invalid       597.2 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       no-transform invalid        1026 ns  afora Record.safeParse
+Bun 1.4.4       no-transform invalid        1018 ns  afora Subclass.safeParse
+Bun 1.4.4       no-transform invalid        1219 ns  afora Entity.safeParse
+Bun 1.4.4       no-transform invalid        1448 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       no-transform invalid        4078 ns  afora new Record(value) (in try/catch)
+
+Bun 1.4.4: round 2 of 3
+Bun 1.4.4       flat valid                  43.0 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       flat valid                  58.7 ns  Ajv compiled (allErrors)
+Bun 1.4.4       flat valid                  51.8 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       flat valid                 528.7 ns  Zod 4 safeParse
+Bun 1.4.4       flat valid                 273.0 ns  Valibot safeParse
+Bun 1.4.4       flat valid                  3632 ns  ArkType
+Bun 1.4.4       flat valid                 759.8 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       flat valid                  7235 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       flat valid                  4169 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       flat valid                 282.8 ns  afora blueprint.safeParse
+Bun 1.4.4       flat valid                 280.9 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       flat valid                 614.4 ns  afora Record.safeParse
+Bun 1.4.4       flat valid                 623.3 ns  afora Subclass.safeParse
+Bun 1.4.4       flat valid                  1032 ns  afora Entity.safeParse
+Bun 1.4.4       flat valid                 799.0 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       flat valid                 532.9 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       flat invalid                3909 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       flat invalid               186.9 ns  Ajv compiled (allErrors)
+Bun 1.4.4       flat invalid               786.8 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       flat invalid               938.4 ns  Zod 4 safeParse
+Bun 1.4.4       flat invalid               560.8 ns  Valibot safeParse
+Bun 1.4.4       flat invalid                8455 ns  ArkType
+Bun 1.4.4       flat invalid                1948 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       flat invalid               28870 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       flat invalid                5550 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       flat invalid               681.4 ns  afora blueprint.safeParse
+Bun 1.4.4       flat invalid               652.7 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       flat invalid                1105 ns  afora Record.safeParse
+Bun 1.4.4       flat invalid                1014 ns  afora Subclass.safeParse
+Bun 1.4.4       flat invalid                1294 ns  afora Entity.safeParse
+Bun 1.4.4       flat invalid                1293 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       flat invalid                4013 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       api-payload valid          696.1 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       api-payload valid          793.9 ns  Ajv compiled (allErrors)
+Bun 1.4.4       api-payload valid           1398 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       api-payload valid           5602 ns  Zod 4 safeParse
+Bun 1.4.4       api-payload valid           2469 ns  Valibot safeParse
+Bun 1.4.4       api-payload valid          22688 ns  ArkType
+Bun 1.4.4       api-payload valid           7138 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       api-payload valid          83665 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       api-payload valid          30448 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       api-payload valid           1577 ns  afora blueprint.safeParse
+Bun 1.4.4       api-payload valid           1491 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       api-payload valid           3284 ns  afora Record.safeParse
+Bun 1.4.4       api-payload valid           2769 ns  afora Subclass.safeParse
+Bun 1.4.4       api-payload valid           3176 ns  afora Entity.safeParse
+Bun 1.4.4       api-payload valid           3539 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       api-payload valid           2738 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       api-payload invalid        14020 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       api-payload invalid        525.3 ns  Ajv compiled (allErrors)
+Bun 1.4.4       api-payload invalid         5843 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       api-payload invalid         6839 ns  Zod 4 safeParse
+Bun 1.4.4       api-payload invalid         3210 ns  Valibot safeParse
+Bun 1.4.4       api-payload invalid        41376 ns  ArkType
+Bun 1.4.4       api-payload invalid         7801 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       api-payload invalid       145025 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       api-payload invalid        24940 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       api-payload invalid         3750 ns  afora blueprint.safeParse
+Bun 1.4.4       api-payload invalid         3113 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       api-payload invalid         4811 ns  afora Record.safeParse
+Bun 1.4.4       api-payload invalid         5098 ns  afora Subclass.safeParse
+Bun 1.4.4       api-payload invalid         4310 ns  afora Entity.safeParse
+Bun 1.4.4       api-payload invalid         4061 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       api-payload invalid         7320 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       no-transform valid          47.3 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       no-transform valid          64.2 ns  Ajv compiled (allErrors)
+Bun 1.4.4       no-transform valid          50.5 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       no-transform valid         319.5 ns  Zod 4 safeParse
+Bun 1.4.4       no-transform valid         242.9 ns  Valibot safeParse
+Bun 1.4.4       no-transform valid          56.4 ns  ArkType
+Bun 1.4.4       no-transform valid         386.2 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       no-transform valid          7285 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       no-transform valid          1906 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       no-transform valid          99.9 ns  afora blueprint.safeParse
+Bun 1.4.4       no-transform valid         109.1 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       no-transform valid         314.2 ns  afora Record.safeParse
+Bun 1.4.4       no-transform valid         279.1 ns  afora Subclass.safeParse
+Bun 1.4.4       no-transform valid         609.6 ns  afora Entity.safeParse
+Bun 1.4.4       no-transform valid         496.2 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       no-transform valid         347.6 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       no-transform invalid        3413 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       no-transform invalid       124.7 ns  Ajv compiled (allErrors)
+Bun 1.4.4       no-transform invalid       756.4 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       no-transform invalid       795.9 ns  Zod 4 safeParse
+Bun 1.4.4       no-transform invalid       487.1 ns  Valibot safeParse
+Bun 1.4.4       no-transform invalid        5915 ns  ArkType
+Bun 1.4.4       no-transform invalid        1375 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       no-transform invalid       33412 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       no-transform invalid        4303 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       no-transform invalid       560.5 ns  afora blueprint.safeParse
+Bun 1.4.4       no-transform invalid       566.0 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       no-transform invalid        1019 ns  afora Record.safeParse
+Bun 1.4.4       no-transform invalid        1153 ns  afora Subclass.safeParse
+Bun 1.4.4       no-transform invalid        1453 ns  afora Entity.safeParse
+Bun 1.4.4       no-transform invalid        1387 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       no-transform invalid        5498 ns  afora new Record(value) (in try/catch)
+
+Bun 1.4.4: round 3 of 3
+Bun 1.4.4       flat valid                  45.2 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       flat valid                  77.2 ns  Ajv compiled (allErrors)
+Bun 1.4.4       flat valid                  66.0 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       flat valid                 867.4 ns  Zod 4 safeParse
+Bun 1.4.4       flat valid                 269.5 ns  Valibot safeParse
+Bun 1.4.4       flat valid                  2904 ns  ArkType
+Bun 1.4.4       flat valid                 649.3 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       flat valid                  5456 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       flat valid                  2952 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       flat valid                 273.7 ns  afora blueprint.safeParse
+Bun 1.4.4       flat valid                 281.9 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       flat valid                 482.0 ns  afora Record.safeParse
+Bun 1.4.4       flat valid                 631.0 ns  afora Subclass.safeParse
+Bun 1.4.4       flat valid                 929.7 ns  afora Entity.safeParse
+Bun 1.4.4       flat valid                 682.4 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       flat valid                 539.8 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       flat invalid                3453 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       flat invalid               151.3 ns  Ajv compiled (allErrors)
+Bun 1.4.4       flat invalid               779.7 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       flat invalid               810.2 ns  Zod 4 safeParse
+Bun 1.4.4       flat invalid               565.8 ns  Valibot safeParse
+Bun 1.4.4       flat invalid                7977 ns  ArkType
+Bun 1.4.4       flat invalid                1493 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       flat invalid               25347 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       flat invalid                4521 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       flat invalid               593.0 ns  afora blueprint.safeParse
+Bun 1.4.4       flat invalid               711.1 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       flat invalid                1172 ns  afora Record.safeParse
+Bun 1.4.4       flat invalid                1081 ns  afora Subclass.safeParse
+Bun 1.4.4       flat invalid                1270 ns  afora Entity.safeParse
+Bun 1.4.4       flat invalid                3119 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       flat invalid                5528 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       api-payload valid           1127 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       api-payload valid           1104 ns  Ajv compiled (allErrors)
+Bun 1.4.4       api-payload valid           1500 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       api-payload valid           6145 ns  Zod 4 safeParse
+Bun 1.4.4       api-payload valid           2065 ns  Valibot safeParse
+Bun 1.4.4       api-payload valid          19195 ns  ArkType
+Bun 1.4.4       api-payload valid           5495 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       api-payload valid          76816 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       api-payload valid          18492 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       api-payload valid           1541 ns  afora blueprint.safeParse
+Bun 1.4.4       api-payload valid           1548 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       api-payload valid           2992 ns  afora Record.safeParse
+Bun 1.4.4       api-payload valid           2681 ns  afora Subclass.safeParse
+Bun 1.4.4       api-payload valid           3476 ns  afora Entity.safeParse
+Bun 1.4.4       api-payload valid           2909 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       api-payload valid           2559 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       api-payload invalid        15530 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       api-payload invalid        618.5 ns  Ajv compiled (allErrors)
+Bun 1.4.4       api-payload invalid         3629 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       api-payload invalid         6418 ns  Zod 4 safeParse
+Bun 1.4.4       api-payload invalid         3289 ns  Valibot safeParse
+Bun 1.4.4       api-payload invalid        38439 ns  ArkType
+Bun 1.4.4       api-payload invalid         7658 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       api-payload invalid       140677 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       api-payload invalid        34983 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       api-payload invalid         2981 ns  afora blueprint.safeParse
+Bun 1.4.4       api-payload invalid         2733 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       api-payload invalid         3932 ns  afora Record.safeParse
+Bun 1.4.4       api-payload invalid         3784 ns  afora Subclass.safeParse
+Bun 1.4.4       api-payload invalid         3728 ns  afora Entity.safeParse
+Bun 1.4.4       api-payload invalid         4460 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       api-payload invalid         7374 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       no-transform valid          43.9 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       no-transform valid          57.7 ns  Ajv compiled (allErrors)
+Bun 1.4.4       no-transform valid          50.4 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       no-transform valid         343.3 ns  Zod 4 safeParse
+Bun 1.4.4       no-transform valid         147.8 ns  Valibot safeParse
+Bun 1.4.4       no-transform valid          51.7 ns  ArkType
+Bun 1.4.4       no-transform valid         313.3 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       no-transform valid          5396 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       no-transform valid          2252 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       no-transform valid         104.3 ns  afora blueprint.safeParse
+Bun 1.4.4       no-transform valid         105.5 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       no-transform valid         323.8 ns  afora Record.safeParse
+Bun 1.4.4       no-transform valid         316.2 ns  afora Subclass.safeParse
+Bun 1.4.4       no-transform valid         765.3 ns  afora Entity.safeParse
+Bun 1.4.4       no-transform valid         511.4 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       no-transform valid         284.7 ns  afora new Record(value) (in try/catch)
+Bun 1.4.4       no-transform invalid        3578 ns  TypeBox compiled (Check, then Errors on failure)
+Bun 1.4.4       no-transform invalid       130.4 ns  Ajv compiled (allErrors)
+Bun 1.4.4       no-transform invalid       785.3 ns  Typia validateEquals (generated at build time)
+Bun 1.4.4       no-transform invalid       670.7 ns  Zod 4 safeParse
+Bun 1.4.4       no-transform invalid       461.2 ns  Valibot safeParse
+Bun 1.4.4       no-transform invalid        5851 ns  ArkType
+Bun 1.4.4       no-transform invalid        1151 ns  Effect Schema decodeUnknownResult
+Bun 1.4.4       no-transform invalid       25629 ns  Yup validateSync (abortEarly: false)
+Bun 1.4.4       no-transform invalid        4827 ns  Joi validate (abortEarly: false)
+Bun 1.4.4       no-transform invalid       568.1 ns  afora blueprint.safeParse
+Bun 1.4.4       no-transform invalid       570.9 ns  afora blueprint["~standard"].validate
+Bun 1.4.4       no-transform invalid        1009 ns  afora Record.safeParse
+Bun 1.4.4       no-transform invalid        1214 ns  afora Subclass.safeParse
+Bun 1.4.4       no-transform invalid        1323 ns  afora Entity.safeParse
+Bun 1.4.4       no-transform invalid        1253 ns  afora Entity.safeParse (a stored row)
+Bun 1.4.4       no-transform invalid        3964 ns  afora new Record(value) (in try/catch)
+
+Node v22.23.5: round 1 of 3
+Node v22.23.5   flat valid                  65.5 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   flat valid                  68.2 ns  Ajv compiled (allErrors)
+Node v22.23.5   flat valid                  77.2 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   flat valid                 443.2 ns  Zod 4 safeParse
+Node v22.23.5   flat valid                 380.3 ns  Valibot safeParse
+Node v22.23.5   flat valid                  2926 ns  ArkType
+Node v22.23.5   flat valid                 763.7 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   flat valid                  5772 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   flat valid                  2833 ns  Joi validate (abortEarly: false)
+Node v22.23.5   flat valid                 281.7 ns  afora blueprint.safeParse
+Node v22.23.5   flat valid                 291.6 ns  afora blueprint["~standard"].validate
+Node v22.23.5   flat valid                 814.6 ns  afora Record.safeParse
+Node v22.23.5   flat valid                 778.6 ns  afora Subclass.safeParse
+Node v22.23.5   flat valid                  1705 ns  afora Entity.safeParse
+Node v22.23.5   flat valid                  1911 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   flat valid                 720.0 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   flat invalid                4326 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   flat invalid               102.8 ns  Ajv compiled (allErrors)
+Node v22.23.5   flat invalid               463.6 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   flat invalid                1805 ns  Zod 4 safeParse
+Node v22.23.5   flat invalid               693.6 ns  Valibot safeParse
+Node v22.23.5   flat invalid               11611 ns  ArkType
+Node v22.23.5   flat invalid                1840 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   flat invalid               65184 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   flat invalid                3871 ns  Joi validate (abortEarly: false)
+Node v22.23.5   flat invalid               658.3 ns  afora blueprint.safeParse
+Node v22.23.5   flat invalid               907.0 ns  afora blueprint["~standard"].validate
+Node v22.23.5   flat invalid                1668 ns  afora Record.safeParse
+Node v22.23.5   flat invalid                1671 ns  afora Subclass.safeParse
+Node v22.23.5   flat invalid                2135 ns  afora Entity.safeParse
+Node v22.23.5   flat invalid                2335 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   flat invalid                8803 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   api-payload valid          950.9 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   api-payload valid           1227 ns  Ajv compiled (allErrors)
+Node v22.23.5   api-payload valid          706.9 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   api-payload valid           4096 ns  Zod 4 safeParse
+Node v22.23.5   api-payload valid           4055 ns  Valibot safeParse
+Node v22.23.5   api-payload valid          25831 ns  ArkType
+Node v22.23.5   api-payload valid           7394 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   api-payload valid          75257 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   api-payload valid          18458 ns  Joi validate (abortEarly: false)
+Node v22.23.5   api-payload valid           2069 ns  afora blueprint.safeParse
+Node v22.23.5   api-payload valid           2665 ns  afora blueprint["~standard"].validate
+Node v22.23.5   api-payload valid           4801 ns  afora Record.safeParse
+Node v22.23.5   api-payload valid           4586 ns  afora Subclass.safeParse
+Node v22.23.5   api-payload valid           6470 ns  afora Entity.safeParse
+Node v22.23.5   api-payload valid           4990 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   api-payload valid           3991 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   api-payload invalid        23651 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   api-payload invalid        864.8 ns  Ajv compiled (allErrors)
+Node v22.23.5   api-payload invalid         4448 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   api-payload invalid        11732 ns  Zod 4 safeParse
+Node v22.23.5   api-payload invalid         5196 ns  Valibot safeParse
+Node v22.23.5   api-payload invalid        51844 ns  ArkType
+Node v22.23.5   api-payload invalid         9662 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   api-payload invalid       200526 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   api-payload invalid        26730 ns  Joi validate (abortEarly: false)
+Node v22.23.5   api-payload invalid         4695 ns  afora blueprint.safeParse
+Node v22.23.5   api-payload invalid         4178 ns  afora blueprint["~standard"].validate
+Node v22.23.5   api-payload invalid         5132 ns  afora Record.safeParse
+Node v22.23.5   api-payload invalid         5434 ns  afora Subclass.safeParse
+Node v22.23.5   api-payload invalid         5469 ns  afora Entity.safeParse
+Node v22.23.5   api-payload invalid         6037 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   api-payload invalid        13689 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   no-transform valid          62.0 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   no-transform valid          69.9 ns  Ajv compiled (allErrors)
+Node v22.23.5   no-transform valid          81.3 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   no-transform valid         219.2 ns  Zod 4 safeParse
+Node v22.23.5   no-transform valid         273.3 ns  Valibot safeParse
+Node v22.23.5   no-transform valid         129.6 ns  ArkType
+Node v22.23.5   no-transform valid         470.8 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   no-transform valid          6194 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   no-transform valid          2696 ns  Joi validate (abortEarly: false)
+Node v22.23.5   no-transform valid         181.8 ns  afora blueprint.safeParse
+Node v22.23.5   no-transform valid         181.3 ns  afora blueprint["~standard"].validate
+Node v22.23.5   no-transform valid         682.3 ns  afora Record.safeParse
+Node v22.23.5   no-transform valid         905.7 ns  afora Subclass.safeParse
+Node v22.23.5   no-transform valid          2207 ns  afora Entity.safeParse
+Node v22.23.5   no-transform valid         934.8 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   no-transform valid         860.4 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   no-transform invalid        5579 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   no-transform invalid        99.9 ns  Ajv compiled (allErrors)
+Node v22.23.5   no-transform invalid       443.0 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   no-transform invalid        1772 ns  Zod 4 safeParse
+Node v22.23.5   no-transform invalid        1023 ns  Valibot safeParse
+Node v22.23.5   no-transform invalid        9500 ns  ArkType
+Node v22.23.5   no-transform invalid        1621 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   no-transform invalid       61176 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   no-transform invalid        4921 ns  Joi validate (abortEarly: false)
+Node v22.23.5   no-transform invalid       630.1 ns  afora blueprint.safeParse
+Node v22.23.5   no-transform invalid       588.2 ns  afora blueprint["~standard"].validate
+Node v22.23.5   no-transform invalid        1471 ns  afora Record.safeParse
+Node v22.23.5   no-transform invalid        1509 ns  afora Subclass.safeParse
+Node v22.23.5   no-transform invalid        1911 ns  afora Entity.safeParse
+Node v22.23.5   no-transform invalid        2199 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   no-transform invalid        7840 ns  afora new Record(value) (in try/catch)
+
+Node v22.23.5: round 2 of 3
+Node v22.23.5   flat valid                  72.9 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   flat valid                  63.2 ns  Ajv compiled (allErrors)
+Node v22.23.5   flat valid                  73.5 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   flat valid                 460.7 ns  Zod 4 safeParse
+Node v22.23.5   flat valid                 395.8 ns  Valibot safeParse
+Node v22.23.5   flat valid                  2948 ns  ArkType
+Node v22.23.5   flat valid                 835.6 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   flat valid                  4556 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   flat valid                  3094 ns  Joi validate (abortEarly: false)
+Node v22.23.5   flat valid                 300.2 ns  afora blueprint.safeParse
+Node v22.23.5   flat valid                 332.8 ns  afora blueprint["~standard"].validate
+Node v22.23.5   flat valid                 836.8 ns  afora Record.safeParse
+Node v22.23.5   flat valid                  1081 ns  afora Subclass.safeParse
+Node v22.23.5   flat valid                  2089 ns  afora Entity.safeParse
+Node v22.23.5   flat valid                  1344 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   flat valid                 828.4 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   flat invalid                4536 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   flat invalid               112.1 ns  Ajv compiled (allErrors)
+Node v22.23.5   flat invalid               467.8 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   flat invalid                2284 ns  Zod 4 safeParse
+Node v22.23.5   flat invalid               778.1 ns  Valibot safeParse
+Node v22.23.5   flat invalid               11335 ns  ArkType
+Node v22.23.5   flat invalid                1925 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   flat invalid               66368 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   flat invalid                3835 ns  Joi validate (abortEarly: false)
+Node v22.23.5   flat invalid               932.8 ns  afora blueprint.safeParse
+Node v22.23.5   flat invalid               929.6 ns  afora blueprint["~standard"].validate
+Node v22.23.5   flat invalid                1749 ns  afora Record.safeParse
+Node v22.23.5   flat invalid                1825 ns  afora Subclass.safeParse
+Node v22.23.5   flat invalid                2115 ns  afora Entity.safeParse
+Node v22.23.5   flat invalid                2326 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   flat invalid                7355 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   api-payload valid          887.9 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   api-payload valid           1074 ns  Ajv compiled (allErrors)
+Node v22.23.5   api-payload valid          719.4 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   api-payload valid           3884 ns  Zod 4 safeParse
+Node v22.23.5   api-payload valid           3679 ns  Valibot safeParse
+Node v22.23.5   api-payload valid          23521 ns  ArkType
+Node v22.23.5   api-payload valid           7192 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   api-payload valid          82110 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   api-payload valid          18676 ns  Joi validate (abortEarly: false)
+Node v22.23.5   api-payload valid           2119 ns  afora blueprint.safeParse
+Node v22.23.5   api-payload valid           2548 ns  afora blueprint["~standard"].validate
+Node v22.23.5   api-payload valid           3997 ns  afora Record.safeParse
+Node v22.23.5   api-payload valid           3967 ns  afora Subclass.safeParse
+Node v22.23.5   api-payload valid           6402 ns  afora Entity.safeParse
+Node v22.23.5   api-payload valid           5083 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   api-payload valid           4410 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   api-payload invalid        19335 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   api-payload invalid        876.3 ns  Ajv compiled (allErrors)
+Node v22.23.5   api-payload invalid         3317 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   api-payload invalid         9078 ns  Zod 4 safeParse
+Node v22.23.5   api-payload invalid         6764 ns  Valibot safeParse
+Node v22.23.5   api-payload invalid        51394 ns  ArkType
+Node v22.23.5   api-payload invalid        10247 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   api-payload invalid       200891 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   api-payload invalid        24021 ns  Joi validate (abortEarly: false)
+Node v22.23.5   api-payload invalid         4230 ns  afora blueprint.safeParse
+Node v22.23.5   api-payload invalid         3878 ns  afora blueprint["~standard"].validate
+Node v22.23.5   api-payload invalid         5239 ns  afora Record.safeParse
+Node v22.23.5   api-payload invalid         5359 ns  afora Subclass.safeParse
+Node v22.23.5   api-payload invalid         7051 ns  afora Entity.safeParse
+Node v22.23.5   api-payload invalid         5854 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   api-payload invalid        11951 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   no-transform valid          65.0 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   no-transform valid          77.5 ns  Ajv compiled (allErrors)
+Node v22.23.5   no-transform valid          86.6 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   no-transform valid         222.4 ns  Zod 4 safeParse
+Node v22.23.5   no-transform valid         324.7 ns  Valibot safeParse
+Node v22.23.5   no-transform valid         128.8 ns  ArkType
+Node v22.23.5   no-transform valid         722.5 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   no-transform valid          4396 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   no-transform valid          2846 ns  Joi validate (abortEarly: false)
+Node v22.23.5   no-transform valid         180.3 ns  afora blueprint.safeParse
+Node v22.23.5   no-transform valid         184.9 ns  afora blueprint["~standard"].validate
+Node v22.23.5   no-transform valid         843.1 ns  afora Record.safeParse
+Node v22.23.5   no-transform valid         690.1 ns  afora Subclass.safeParse
+Node v22.23.5   no-transform valid          2039 ns  afora Entity.safeParse
+Node v22.23.5   no-transform valid          1143 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   no-transform valid         894.7 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   no-transform invalid        4451 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   no-transform invalid        96.2 ns  Ajv compiled (allErrors)
+Node v22.23.5   no-transform invalid       501.7 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   no-transform invalid        1501 ns  Zod 4 safeParse
+Node v22.23.5   no-transform invalid       534.2 ns  Valibot safeParse
+Node v22.23.5   no-transform invalid        8908 ns  ArkType
+Node v22.23.5   no-transform invalid        1452 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   no-transform invalid       62362 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   no-transform invalid        3977 ns  Joi validate (abortEarly: false)
+Node v22.23.5   no-transform invalid       604.5 ns  afora blueprint.safeParse
+Node v22.23.5   no-transform invalid       594.3 ns  afora blueprint["~standard"].validate
+Node v22.23.5   no-transform invalid        1452 ns  afora Record.safeParse
+Node v22.23.5   no-transform invalid        1540 ns  afora Subclass.safeParse
+Node v22.23.5   no-transform invalid        1946 ns  afora Entity.safeParse
+Node v22.23.5   no-transform invalid        1856 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   no-transform invalid        7703 ns  afora new Record(value) (in try/catch)
+
+Node v22.23.5: round 3 of 3
+Node v22.23.5   flat valid                  79.2 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   flat valid                  63.1 ns  Ajv compiled (allErrors)
+Node v22.23.5   flat valid                  74.2 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   flat valid                 434.3 ns  Zod 4 safeParse
+Node v22.23.5   flat valid                 373.2 ns  Valibot safeParse
+Node v22.23.5   flat valid                  3140 ns  ArkType
+Node v22.23.5   flat valid                 819.8 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   flat valid                  6345 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   flat valid                  3094 ns  Joi validate (abortEarly: false)
+Node v22.23.5   flat valid                 278.4 ns  afora blueprint.safeParse
+Node v22.23.5   flat valid                 281.4 ns  afora blueprint["~standard"].validate
+Node v22.23.5   flat valid                 877.7 ns  afora Record.safeParse
+Node v22.23.5   flat valid                 735.2 ns  afora Subclass.safeParse
+Node v22.23.5   flat valid                  1734 ns  afora Entity.safeParse
+Node v22.23.5   flat valid                  1384 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   flat valid                 831.6 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   flat invalid                5328 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   flat invalid               117.5 ns  Ajv compiled (allErrors)
+Node v22.23.5   flat invalid               483.3 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   flat invalid                1688 ns  Zod 4 safeParse
+Node v22.23.5   flat invalid               574.1 ns  Valibot safeParse
+Node v22.23.5   flat invalid               13978 ns  ArkType
+Node v22.23.5   flat invalid                2042 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   flat invalid               76764 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   flat invalid                4545 ns  Joi validate (abortEarly: false)
+Node v22.23.5   flat invalid               603.7 ns  afora blueprint.safeParse
+Node v22.23.5   flat invalid               621.2 ns  afora blueprint["~standard"].validate
+Node v22.23.5   flat invalid                1766 ns  afora Record.safeParse
+Node v22.23.5   flat invalid                1521 ns  afora Subclass.safeParse
+Node v22.23.5   flat invalid                2265 ns  afora Entity.safeParse
+Node v22.23.5   flat invalid                2354 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   flat invalid                8178 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   api-payload valid          953.0 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   api-payload valid           1136 ns  Ajv compiled (allErrors)
+Node v22.23.5   api-payload valid          732.1 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   api-payload valid           3556 ns  Zod 4 safeParse
+Node v22.23.5   api-payload valid           3676 ns  Valibot safeParse
+Node v22.23.5   api-payload valid          24860 ns  ArkType
+Node v22.23.5   api-payload valid           7122 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   api-payload valid          78953 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   api-payload valid          16981 ns  Joi validate (abortEarly: false)
+Node v22.23.5   api-payload valid           2113 ns  afora blueprint.safeParse
+Node v22.23.5   api-payload valid           2531 ns  afora blueprint["~standard"].validate
+Node v22.23.5   api-payload valid           5061 ns  afora Record.safeParse
+Node v22.23.5   api-payload valid           4160 ns  afora Subclass.safeParse
+Node v22.23.5   api-payload valid           4833 ns  afora Entity.safeParse
+Node v22.23.5   api-payload valid           4438 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   api-payload valid           3785 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   api-payload invalid        18319 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   api-payload invalid        771.3 ns  Ajv compiled (allErrors)
+Node v22.23.5   api-payload invalid         3149 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   api-payload invalid         7535 ns  Zod 4 safeParse
+Node v22.23.5   api-payload invalid         4793 ns  Valibot safeParse
+Node v22.23.5   api-payload invalid        49274 ns  ArkType
+Node v22.23.5   api-payload invalid        10007 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   api-payload invalid       175860 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   api-payload invalid        19886 ns  Joi validate (abortEarly: false)
+Node v22.23.5   api-payload invalid         3815 ns  afora blueprint.safeParse
+Node v22.23.5   api-payload invalid         4399 ns  afora blueprint["~standard"].validate
+Node v22.23.5   api-payload invalid         5456 ns  afora Record.safeParse
+Node v22.23.5   api-payload invalid         5151 ns  afora Subclass.safeParse
+Node v22.23.5   api-payload invalid         5373 ns  afora Entity.safeParse
+Node v22.23.5   api-payload invalid         5515 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   api-payload invalid        11462 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   no-transform valid          63.8 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   no-transform valid          65.6 ns  Ajv compiled (allErrors)
+Node v22.23.5   no-transform valid          68.5 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   no-transform valid         207.1 ns  Zod 4 safeParse
+Node v22.23.5   no-transform valid         260.8 ns  Valibot safeParse
+Node v22.23.5   no-transform valid         103.7 ns  ArkType
+Node v22.23.5   no-transform valid         422.4 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   no-transform valid          5082 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   no-transform valid          2714 ns  Joi validate (abortEarly: false)
+Node v22.23.5   no-transform valid         190.9 ns  afora blueprint.safeParse
+Node v22.23.5   no-transform valid         175.0 ns  afora blueprint["~standard"].validate
+Node v22.23.5   no-transform valid         770.3 ns  afora Record.safeParse
+Node v22.23.5   no-transform valid         900.8 ns  afora Subclass.safeParse
+Node v22.23.5   no-transform valid          1981 ns  afora Entity.safeParse
+Node v22.23.5   no-transform valid         983.6 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   no-transform valid         612.9 ns  afora new Record(value) (in try/catch)
+Node v22.23.5   no-transform invalid        5052 ns  TypeBox compiled (Check, then Errors on failure)
+Node v22.23.5   no-transform invalid       130.6 ns  Ajv compiled (allErrors)
+Node v22.23.5   no-transform invalid       454.3 ns  Typia validateEquals (generated at build time)
+Node v22.23.5   no-transform invalid        1387 ns  Zod 4 safeParse
+Node v22.23.5   no-transform invalid       752.1 ns  Valibot safeParse
+Node v22.23.5   no-transform invalid       12454 ns  ArkType
+Node v22.23.5   no-transform invalid        1633 ns  Effect Schema decodeUnknownResult
+Node v22.23.5   no-transform invalid       59210 ns  Yup validateSync (abortEarly: false)
+Node v22.23.5   no-transform invalid        4050 ns  Joi validate (abortEarly: false)
+Node v22.23.5   no-transform invalid       901.6 ns  afora blueprint.safeParse
+Node v22.23.5   no-transform invalid       744.9 ns  afora blueprint["~standard"].validate
+Node v22.23.5   no-transform invalid        2004 ns  afora Record.safeParse
+Node v22.23.5   no-transform invalid        1478 ns  afora Subclass.safeParse
+Node v22.23.5   no-transform invalid        2226 ns  afora Entity.safeParse
+Node v22.23.5   no-transform invalid        2315 ns  afora Entity.safeParse (a stored row)
+Node v22.23.5   no-transform invalid        8543 ns  afora new Record(value) (in try/catch)
+
+Node v24.22.3: round 1 of 3
+Node v24.22.3   flat valid                  68.7 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   flat valid                  69.7 ns  Ajv compiled (allErrors)
+Node v24.22.3   flat valid                  80.5 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   flat valid                 442.7 ns  Zod 4 safeParse
+Node v24.22.3   flat valid                 704.4 ns  Valibot safeParse
+Node v24.22.3   flat valid                  4006 ns  ArkType
+Node v24.22.3   flat valid                 895.8 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   flat valid                  5593 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   flat valid                  3283 ns  Joi validate (abortEarly: false)
+Node v24.22.3   flat valid                 332.8 ns  afora blueprint.safeParse
+Node v24.22.3   flat valid                 310.2 ns  afora blueprint["~standard"].validate
+Node v24.22.3   flat valid                 965.5 ns  afora Record.safeParse
+Node v24.22.3   flat valid                  1051 ns  afora Subclass.safeParse
+Node v24.22.3   flat valid                  1993 ns  afora Entity.safeParse
+Node v24.22.3   flat valid                  1376 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   flat valid                 932.5 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   flat invalid                5211 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   flat invalid               169.6 ns  Ajv compiled (allErrors)
+Node v24.22.3   flat invalid               619.1 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   flat invalid                2418 ns  Zod 4 safeParse
+Node v24.22.3   flat invalid                1683 ns  Valibot safeParse
+Node v24.22.3   flat invalid               16459 ns  ArkType
+Node v24.22.3   flat invalid                2544 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   flat invalid               44678 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   flat invalid                4400 ns  Joi validate (abortEarly: false)
+Node v24.22.3   flat invalid                1029 ns  afora blueprint.safeParse
+Node v24.22.3   flat invalid               845.2 ns  afora blueprint["~standard"].validate
+Node v24.22.3   flat invalid                2013 ns  afora Record.safeParse
+Node v24.22.3   flat invalid                1958 ns  afora Subclass.safeParse
+Node v24.22.3   flat invalid                3016 ns  afora Entity.safeParse
+Node v24.22.3   flat invalid                2948 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   flat invalid                8196 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   api-payload valid          983.1 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   api-payload valid           1121 ns  Ajv compiled (allErrors)
+Node v24.22.3   api-payload valid          840.1 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   api-payload valid           4387 ns  Zod 4 safeParse
+Node v24.22.3   api-payload valid           4631 ns  Valibot safeParse
+Node v24.22.3   api-payload valid          31749 ns  ArkType
+Node v24.22.3   api-payload valid           8651 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   api-payload valid          68451 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   api-payload valid          19882 ns  Joi validate (abortEarly: false)
+Node v24.22.3   api-payload valid           2279 ns  afora blueprint.safeParse
+Node v24.22.3   api-payload valid           2271 ns  afora blueprint["~standard"].validate
+Node v24.22.3   api-payload valid           3849 ns  afora Record.safeParse
+Node v24.22.3   api-payload valid           3765 ns  afora Subclass.safeParse
+Node v24.22.3   api-payload valid           5541 ns  afora Entity.safeParse
+Node v24.22.3   api-payload valid           5529 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   api-payload valid           4716 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   api-payload invalid        23093 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   api-payload invalid        719.6 ns  Ajv compiled (allErrors)
+Node v24.22.3   api-payload invalid         4265 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   api-payload invalid        10434 ns  Zod 4 safeParse
+Node v24.22.3   api-payload invalid         4848 ns  Valibot safeParse
+Node v24.22.3   api-payload invalid        73309 ns  ArkType
+Node v24.22.3   api-payload invalid        14904 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   api-payload invalid       155650 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   api-payload invalid        25681 ns  Joi validate (abortEarly: false)
+Node v24.22.3   api-payload invalid         4155 ns  afora blueprint.safeParse
+Node v24.22.3   api-payload invalid         4226 ns  afora blueprint["~standard"].validate
+Node v24.22.3   api-payload invalid         5608 ns  afora Record.safeParse
+Node v24.22.3   api-payload invalid         5867 ns  afora Subclass.safeParse
+Node v24.22.3   api-payload invalid         6333 ns  afora Entity.safeParse
+Node v24.22.3   api-payload invalid         6775 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   api-payload invalid        11652 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   no-transform valid          66.4 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   no-transform valid          66.9 ns  Ajv compiled (allErrors)
+Node v24.22.3   no-transform valid          78.9 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   no-transform valid         210.8 ns  Zod 4 safeParse
+Node v24.22.3   no-transform valid         675.4 ns  Valibot safeParse
+Node v24.22.3   no-transform valid         123.0 ns  ArkType
+Node v24.22.3   no-transform valid         638.5 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   no-transform valid          6028 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   no-transform valid          3166 ns  Joi validate (abortEarly: false)
+Node v24.22.3   no-transform valid         233.4 ns  afora blueprint.safeParse
+Node v24.22.3   no-transform valid         202.5 ns  afora blueprint["~standard"].validate
+Node v24.22.3   no-transform valid          1159 ns  afora Record.safeParse
+Node v24.22.3   no-transform valid         894.9 ns  afora Subclass.safeParse
+Node v24.22.3   no-transform valid          1573 ns  afora Entity.safeParse
+Node v24.22.3   no-transform valid          1110 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   no-transform valid          1077 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   no-transform invalid        5244 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   no-transform invalid       146.0 ns  Ajv compiled (allErrors)
+Node v24.22.3   no-transform invalid       390.6 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   no-transform invalid        2510 ns  Zod 4 safeParse
+Node v24.22.3   no-transform invalid        1669 ns  Valibot safeParse
+Node v24.22.3   no-transform invalid       13760 ns  ArkType
+Node v24.22.3   no-transform invalid        2050 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   no-transform invalid       44701 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   no-transform invalid        4589 ns  Joi validate (abortEarly: false)
+Node v24.22.3   no-transform invalid        1112 ns  afora blueprint.safeParse
+Node v24.22.3   no-transform invalid       965.1 ns  afora blueprint["~standard"].validate
+Node v24.22.3   no-transform invalid        2338 ns  afora Record.safeParse
+Node v24.22.3   no-transform invalid        2411 ns  afora Subclass.safeParse
+Node v24.22.3   no-transform invalid        2868 ns  afora Entity.safeParse
+Node v24.22.3   no-transform invalid        3120 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   no-transform invalid        8259 ns  afora new Record(value) (in try/catch)
+
+Node v24.22.3: round 2 of 3
+Node v24.22.3   flat valid                  67.4 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   flat valid                  67.7 ns  Ajv compiled (allErrors)
+Node v24.22.3   flat valid                  77.1 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   flat valid                 545.8 ns  Zod 4 safeParse
+Node v24.22.3   flat valid                 998.3 ns  Valibot safeParse
+Node v24.22.3   flat valid                  4045 ns  ArkType
+Node v24.22.3   flat valid                 882.1 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   flat valid                  5425 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   flat valid                  2939 ns  Joi validate (abortEarly: false)
+Node v24.22.3   flat valid                 312.6 ns  afora blueprint.safeParse
+Node v24.22.3   flat valid                 315.2 ns  afora blueprint["~standard"].validate
+Node v24.22.3   flat valid                 884.5 ns  afora Record.safeParse
+Node v24.22.3   flat valid                  1127 ns  afora Subclass.safeParse
+Node v24.22.3   flat valid                  1925 ns  afora Entity.safeParse
+Node v24.22.3   flat valid                  1350 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   flat valid                  1404 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   flat invalid                5707 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   flat invalid               166.0 ns  Ajv compiled (allErrors)
+Node v24.22.3   flat invalid               452.6 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   flat invalid                2277 ns  Zod 4 safeParse
+Node v24.22.3   flat invalid                1786 ns  Valibot safeParse
+Node v24.22.3   flat invalid               17054 ns  ArkType
+Node v24.22.3   flat invalid                2603 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   flat invalid               42932 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   flat invalid                5473 ns  Joi validate (abortEarly: false)
+Node v24.22.3   flat invalid                1039 ns  afora blueprint.safeParse
+Node v24.22.3   flat invalid               993.0 ns  afora blueprint["~standard"].validate
+Node v24.22.3   flat invalid                1893 ns  afora Record.safeParse
+Node v24.22.3   flat invalid                1925 ns  afora Subclass.safeParse
+Node v24.22.3   flat invalid                3019 ns  afora Entity.safeParse
+Node v24.22.3   flat invalid                3007 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   flat invalid               10550 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   api-payload valid           1001 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   api-payload valid           1154 ns  Ajv compiled (allErrors)
+Node v24.22.3   api-payload valid          862.1 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   api-payload valid           4438 ns  Zod 4 safeParse
+Node v24.22.3   api-payload valid           4177 ns  Valibot safeParse
+Node v24.22.3   api-payload valid          35219 ns  ArkType
+Node v24.22.3   api-payload valid           7040 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   api-payload valid          73328 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   api-payload valid          19171 ns  Joi validate (abortEarly: false)
+Node v24.22.3   api-payload valid           2322 ns  afora blueprint.safeParse
+Node v24.22.3   api-payload valid           2355 ns  afora blueprint["~standard"].validate
+Node v24.22.3   api-payload valid           4646 ns  afora Record.safeParse
+Node v24.22.3   api-payload valid           5161 ns  afora Subclass.safeParse
+Node v24.22.3   api-payload valid           5698 ns  afora Entity.safeParse
+Node v24.22.3   api-payload valid           5025 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   api-payload valid           4902 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   api-payload invalid        23708 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   api-payload invalid        760.5 ns  Ajv compiled (allErrors)
+Node v24.22.3   api-payload invalid         3734 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   api-payload invalid        10505 ns  Zod 4 safeParse
+Node v24.22.3   api-payload invalid         5397 ns  Valibot safeParse
+Node v24.22.3   api-payload invalid        61276 ns  ArkType
+Node v24.22.3   api-payload invalid        11206 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   api-payload invalid       182153 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   api-payload invalid        27090 ns  Joi validate (abortEarly: false)
+Node v24.22.3   api-payload invalid         4347 ns  afora blueprint.safeParse
+Node v24.22.3   api-payload invalid         4002 ns  afora blueprint["~standard"].validate
+Node v24.22.3   api-payload invalid         5494 ns  afora Record.safeParse
+Node v24.22.3   api-payload invalid         5836 ns  afora Subclass.safeParse
+Node v24.22.3   api-payload invalid         6569 ns  afora Entity.safeParse
+Node v24.22.3   api-payload invalid         6601 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   api-payload invalid        11813 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   no-transform valid          72.8 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   no-transform valid          67.4 ns  Ajv compiled (allErrors)
+Node v24.22.3   no-transform valid          74.5 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   no-transform valid         226.0 ns  Zod 4 safeParse
+Node v24.22.3   no-transform valid         612.9 ns  Valibot safeParse
+Node v24.22.3   no-transform valid         143.3 ns  ArkType
+Node v24.22.3   no-transform valid         669.1 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   no-transform valid          5927 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   no-transform valid          2790 ns  Joi validate (abortEarly: false)
+Node v24.22.3   no-transform valid         239.1 ns  afora blueprint.safeParse
+Node v24.22.3   no-transform valid         194.6 ns  afora blueprint["~standard"].validate
+Node v24.22.3   no-transform valid         898.7 ns  afora Record.safeParse
+Node v24.22.3   no-transform valid          1095 ns  afora Subclass.safeParse
+Node v24.22.3   no-transform valid          1900 ns  afora Entity.safeParse
+Node v24.22.3   no-transform valid          1514 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   no-transform valid         843.5 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   no-transform invalid        5020 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   no-transform invalid       177.2 ns  Ajv compiled (allErrors)
+Node v24.22.3   no-transform invalid       486.5 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   no-transform invalid        2215 ns  Zod 4 safeParse
+Node v24.22.3   no-transform invalid        1818 ns  Valibot safeParse
+Node v24.22.3   no-transform invalid       13440 ns  ArkType
+Node v24.22.3   no-transform invalid        2492 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   no-transform invalid       44417 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   no-transform invalid        5027 ns  Joi validate (abortEarly: false)
+Node v24.22.3   no-transform invalid        1091 ns  afora blueprint.safeParse
+Node v24.22.3   no-transform invalid        1091 ns  afora blueprint["~standard"].validate
+Node v24.22.3   no-transform invalid        2210 ns  afora Record.safeParse
+Node v24.22.3   no-transform invalid        2588 ns  afora Subclass.safeParse
+Node v24.22.3   no-transform invalid        3600 ns  afora Entity.safeParse
+Node v24.22.3   no-transform invalid        2789 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   no-transform invalid        6936 ns  afora new Record(value) (in try/catch)
+
+Node v24.22.3: round 3 of 3
+Node v24.22.3   flat valid                  68.7 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   flat valid                  89.2 ns  Ajv compiled (allErrors)
+Node v24.22.3   flat valid                  79.0 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   flat valid                 481.5 ns  Zod 4 safeParse
+Node v24.22.3   flat valid                 831.4 ns  Valibot safeParse
+Node v24.22.3   flat valid                  3926 ns  ArkType
+Node v24.22.3   flat valid                 917.5 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   flat valid                  7248 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   flat valid                  3709 ns  Joi validate (abortEarly: false)
+Node v24.22.3   flat valid                 315.9 ns  afora blueprint.safeParse
+Node v24.22.3   flat valid                 314.8 ns  afora blueprint["~standard"].validate
+Node v24.22.3   flat valid                  1048 ns  afora Record.safeParse
+Node v24.22.3   flat valid                 936.7 ns  afora Subclass.safeParse
+Node v24.22.3   flat valid                  2458 ns  afora Entity.safeParse
+Node v24.22.3   flat valid                  1937 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   flat valid                  1118 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   flat invalid                5948 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   flat invalid               142.9 ns  Ajv compiled (allErrors)
+Node v24.22.3   flat invalid               431.1 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   flat invalid                2514 ns  Zod 4 safeParse
+Node v24.22.3   flat invalid                2142 ns  Valibot safeParse
+Node v24.22.3   flat invalid               17370 ns  ArkType
+Node v24.22.3   flat invalid                2714 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   flat invalid               46766 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   flat invalid                5564 ns  Joi validate (abortEarly: false)
+Node v24.22.3   flat invalid                1272 ns  afora blueprint.safeParse
+Node v24.22.3   flat invalid               983.5 ns  afora blueprint["~standard"].validate
+Node v24.22.3   flat invalid                3537 ns  afora Record.safeParse
+Node v24.22.3   flat invalid                2353 ns  afora Subclass.safeParse
+Node v24.22.3   flat invalid                2853 ns  afora Entity.safeParse
+Node v24.22.3   flat invalid                4333 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   flat invalid                7746 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   api-payload valid           1099 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   api-payload valid           1208 ns  Ajv compiled (allErrors)
+Node v24.22.3   api-payload valid           1160 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   api-payload valid           4364 ns  Zod 4 safeParse
+Node v24.22.3   api-payload valid           4601 ns  Valibot safeParse
+Node v24.22.3   api-payload valid          33353 ns  ArkType
+Node v24.22.3   api-payload valid           7940 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   api-payload valid          79654 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   api-payload valid          25840 ns  Joi validate (abortEarly: false)
+Node v24.22.3   api-payload valid           2664 ns  afora blueprint.safeParse
+Node v24.22.3   api-payload valid           2623 ns  afora blueprint["~standard"].validate
+Node v24.22.3   api-payload valid           4732 ns  afora Record.safeParse
+Node v24.22.3   api-payload valid           5071 ns  afora Subclass.safeParse
+Node v24.22.3   api-payload valid           5958 ns  afora Entity.safeParse
+Node v24.22.3   api-payload valid           4980 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   api-payload valid           4963 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   api-payload invalid        23630 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   api-payload invalid         1073 ns  Ajv compiled (allErrors)
+Node v24.22.3   api-payload invalid         4409 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   api-payload invalid        11635 ns  Zod 4 safeParse
+Node v24.22.3   api-payload invalid         4865 ns  Valibot safeParse
+Node v24.22.3   api-payload invalid        77222 ns  ArkType
+Node v24.22.3   api-payload invalid        15883 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   api-payload invalid       157118 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   api-payload invalid        30018 ns  Joi validate (abortEarly: false)
+Node v24.22.3   api-payload invalid         4912 ns  afora blueprint.safeParse
+Node v24.22.3   api-payload invalid         4164 ns  afora blueprint["~standard"].validate
+Node v24.22.3   api-payload invalid         6200 ns  afora Record.safeParse
+Node v24.22.3   api-payload invalid         7617 ns  afora Subclass.safeParse
+Node v24.22.3   api-payload invalid         6176 ns  afora Entity.safeParse
+Node v24.22.3   api-payload invalid         7446 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   api-payload invalid        11194 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   no-transform valid          70.2 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   no-transform valid          69.7 ns  Ajv compiled (allErrors)
+Node v24.22.3   no-transform valid          90.4 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   no-transform valid         250.1 ns  Zod 4 safeParse
+Node v24.22.3   no-transform valid         629.8 ns  Valibot safeParse
+Node v24.22.3   no-transform valid         128.2 ns  ArkType
+Node v24.22.3   no-transform valid         716.6 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   no-transform valid          5684 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   no-transform valid          3235 ns  Joi validate (abortEarly: false)
+Node v24.22.3   no-transform valid         219.4 ns  afora blueprint.safeParse
+Node v24.22.3   no-transform valid         208.9 ns  afora blueprint["~standard"].validate
+Node v24.22.3   no-transform valid          1258 ns  afora Record.safeParse
+Node v24.22.3   no-transform valid          1132 ns  afora Subclass.safeParse
+Node v24.22.3   no-transform valid          2584 ns  afora Entity.safeParse
+Node v24.22.3   no-transform valid          1483 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   no-transform valid          1103 ns  afora new Record(value) (in try/catch)
+Node v24.22.3   no-transform invalid        5913 ns  TypeBox compiled (Check, then Errors on failure)
+Node v24.22.3   no-transform invalid       193.2 ns  Ajv compiled (allErrors)
+Node v24.22.3   no-transform invalid       422.5 ns  Typia validateEquals (generated at build time)
+Node v24.22.3   no-transform invalid        2518 ns  Zod 4 safeParse
+Node v24.22.3   no-transform invalid        2185 ns  Valibot safeParse
+Node v24.22.3   no-transform invalid       16684 ns  ArkType
+Node v24.22.3   no-transform invalid        3016 ns  Effect Schema decodeUnknownResult
+Node v24.22.3   no-transform invalid       54405 ns  Yup validateSync (abortEarly: false)
+Node v24.22.3   no-transform invalid        5506 ns  Joi validate (abortEarly: false)
+Node v24.22.3   no-transform invalid        1116 ns  afora blueprint.safeParse
+Node v24.22.3   no-transform invalid        1388 ns  afora blueprint["~standard"].validate
+Node v24.22.3   no-transform invalid        2442 ns  afora Record.safeParse
+Node v24.22.3   no-transform invalid        2458 ns  afora Subclass.safeParse
+Node v24.22.3   no-transform invalid        2863 ns  afora Entity.safeParse
+Node v24.22.3   no-transform invalid        3248 ns  afora Entity.safeParse (a stored row)
+Node v24.22.3   no-transform invalid        8884 ns  afora new Record(value) (in try/catch)
+
+--only or --jobs: results/latest.json and RESULTS.md are left as they are; the rows are in /home/claude/afora-framework/core/bench/.dist/partial.json.

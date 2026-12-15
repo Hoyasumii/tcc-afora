@@ -2,7 +2,7 @@
 
 Tudo aqui foi executado em 19/11/2026 numa máquina virtual Linux x86-64 com 2 vCPUs
 (Intel Xeon a 2,1 GHz), 8 GB de memória, Bun 1.4.4 e Node.js 22.23 (`machine.txt`).
-Nenhuma medição usou a API de um modelo de linguagem. Comandos a partir da raiz do repositório.
+Nenhuma medição desta pasta usou a API de um modelo de linguagem. Comandos a partir da raiz do repositório.
 
 | Medição | Comando | Saída |
 | --- | --- | --- |
@@ -30,14 +30,13 @@ Copie `tcc/` para a raiz de um clone de `afora-framework/core` (os scripts impor
 - **Custo de revisão**: a classificação de cada faixa de linhas está em `review-cost.classes.json` e foi feita à mão;
   o `afora.json` é formatado com um valor por linha, o que infla as linhas.
 - **Benchmarks**: medianas (p50) de `bench/results/latest.json` (afora 27.0.0-rc.4, commit `82e24ea`,
-  AMD EPYC 9V74, 16/11/2026). Nada foi recomputado aqui.
+  AMD EPYC 9V74, 16/11/2026). A segunda medição está no fim deste arquivo.
 - **Latência**: requisição inteira no `fetch` handler, sem rede, mediana após 200 de aquecimento.
   O tempo do afora cresce com N (provedor em memória); a máquina tem só 2 vCPUs e é ruidosa.
 
 ## O que não foi medido
 
-- O lote `bun run eval:agent-built`, que precisa de `ANTHROPIC_API_KEY` e não foi executado por falta de recursos para custear a API. Estimativa sem chave: `cd examples/agent-built && bun run eval:all -- --runs 10 --models claude-opus-5-5 --briefs 3 --db memory --dry-run`.
-  Sem ele: n = 1 por lado, nenhuma execução do briefing 3, nenhuma execução por agente em SQLite.
+- SQLite e outros bancos, e outros modelos, na avaliação com agentes. O lote foi executado em 14 e 15/12/2026 com um modelo e dados em memória, fora desta pasta: [`examples/agent-built/eval/RESULTS.md`](https://github.com/afora-framework/core/blob/c733d31/examples/agent-built/eval/RESULTS.md).
 - Tempo humano de revisão.
 
 ## Medições de 22/11/2026
@@ -52,3 +51,13 @@ Copie `tcc/` para a raiz de um clone de `afora-framework/core` (os scripts impor
 - **Similares**: o mesmo roteiro nas três ferramentas: cadastro que devolve a entidade com o hash; chave extra `isAdmin: true`; e-mail repetido sinalizado por um `Error` comum. Bun 1.4.4, 22/11/2026.
 
 - **Correções de 22/11 após a avaliação independente**: `real-use.sh` passou a contar chamadas (`X(` ou `X<`), e não ocorrências textuais (o CMS tem 10 entidades, 10 repositórios, 37 casos de uso e 43 exceções; 46 arquivos de teste em `packages/domain` e `apps/api`); a sonda do Hono inclui o `@hono/zod-validator` 0.9.1; a latência passou a ser repetida 10 vezes, e a execução única de 19/11 (`http-latency.N*.out.json`) fica só como registro.
+
+## Segunda medição de desempenho (22/11/2026, commit `cc1dbc2`)
+
+Mesmo código-fonte do núcleo (`src/`) que o `82e24ea`, em outra máquina: Intel Xeon a 2,3 GHz, 2 vCPUs, Bun 1.4.4, Node.js 22.23 e 24.22. Três dos sete cenários de validação. Os extremos são piores que os da primeira medição, e o relatório técnico traz as duas.
+
+| Medição | Arquivos |
+| --- | --- |
+| Validação, com todas as bibliotecas | `bench-cc1dbc2.json`, `bench-cc1dbc2.log` |
+| Resumo (`python3 tcc/metrics/bench-summary.py tcc/metrics/bench-cc1dbc2.json`) | `bench-summary-cc1dbc2.out.json` |
+| Latência repetida (K = 10 por N) | `http-latency-rep-cc1dbc2.out.json` |

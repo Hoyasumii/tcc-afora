@@ -1,0 +1,243 @@
+{
+ "afora": "27.0.0-rc.4 (commit cc1dbc2)",
+ "generatedAt": "2026-11-22",
+ "runs": [
+  {
+   "runtime": "Bun 1.4.4",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "os": "linux x64",
+   "scenarios": {
+    "flat/valid": {
+     "TypeBox compilado": 40,
+     "Ajv": 56,
+     "Zod 4": 427,
+     "Valibot": 249,
+     "ArkType": 2501,
+     "afora blueprint": 247,
+     "afora Entity": 786,
+     "Entity/Zod": 1.84,
+     "blueprint/Zod": 0.58,
+     "blueprint/Valibot": 0.99
+    },
+    "flat/invalid": {
+     "TypeBox compilado": 3447,
+     "Ajv": 125,
+     "Zod 4": 713,
+     "Valibot": 496,
+     "ArkType": 7904,
+     "afora blueprint": 538,
+     "afora Entity": 1179,
+     "Entity/Zod": 1.65,
+     "blueprint/Zod": 0.75,
+     "blueprint/Valibot": 1.08
+    },
+    "api-payload/valid": {
+     "TypeBox compilado": 661,
+     "Ajv": 679,
+     "Zod 4": 4843,
+     "Valibot": 1973,
+     "ArkType": 17176,
+     "afora blueprint": 1450,
+     "afora Entity": 2994,
+     "Entity/Zod": 0.62,
+     "blueprint/Zod": 0.3,
+     "blueprint/Valibot": 0.73
+    },
+    "api-payload/invalid": {
+     "TypeBox compilado": 13717,
+     "Ajv": 480,
+     "Zod 4": 6405,
+     "Valibot": 3247,
+     "ArkType": 35672,
+     "afora blueprint": 2845,
+     "afora Entity": 3777,
+     "Entity/Zod": 0.59,
+     "blueprint/Zod": 0.44,
+     "blueprint/Valibot": 0.88
+    },
+    "no-transform/valid": {
+     "TypeBox compilado": 43,
+     "Ajv": 56,
+     "Zod 4": 272,
+     "Valibot": 135,
+     "ArkType": 47,
+     "afora blueprint": 93,
+     "afora Entity": 521,
+     "Entity/Zod": 1.92,
+     "blueprint/Zod": 0.34,
+     "blueprint/Valibot": 0.69
+    },
+    "no-transform/invalid": {
+     "TypeBox compilado": 3459,
+     "Ajv": 110,
+     "Zod 4": 614,
+     "Valibot": 408,
+     "ArkType": 5838,
+     "afora blueprint": 507,
+     "afora Entity": 1133,
+     "Entity/Zod": 1.85,
+     "blueprint/Zod": 0.83,
+     "blueprint/Valibot": 1.24
+    }
+   }
+  },
+  {
+   "runtime": "Node v22.23.5",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "os": "linux x64",
+   "scenarios": {
+    "flat/valid": {
+     "TypeBox compilado": 61,
+     "Ajv": 60,
+     "Zod 4": 420,
+     "Valibot": 349,
+     "ArkType": 2912,
+     "afora blueprint": 269,
+     "afora Entity": 1276,
+     "Entity/Zod": 3.04,
+     "blueprint/Zod": 0.64,
+     "blueprint/Valibot": 0.77
+    },
+    "flat/invalid": {
+     "TypeBox compilado": 4319,
+     "Ajv": 94,
+     "Zod 4": 1685,
+     "Valibot": 570,
+     "ArkType": 11304,
+     "afora blueprint": 588,
+     "afora Entity": 2025,
+     "Entity/Zod": 1.2,
+     "blueprint/Zod": 0.35,
+     "blueprint/Valibot": 1.03
+    },
+    "api-payload/valid": {
+     "TypeBox compilado": 887,
+     "Ajv": 1063,
+     "Zod 4": 3538,
+     "Valibot": 3624,
+     "ArkType": 23086,
+     "afora blueprint": 2057,
+     "afora Entity": 4810,
+     "Entity/Zod": 1.36,
+     "blueprint/Zod": 0.58,
+     "blueprint/Valibot": 0.57
+    },
+    "api-payload/invalid": {
+     "TypeBox compilado": 17017,
+     "Ajv": 718,
+     "Zod 4": 7536,
+     "Valibot": 4517,
+     "ArkType": 47956,
+     "afora blueprint": 3758,
+     "afora Entity": 5358,
+     "Entity/Zod": 0.71,
+     "blueprint/Zod": 0.5,
+     "blueprint/Valibot": 0.83
+    },
+    "no-transform/valid": {
+     "TypeBox compilado": 58,
+     "Ajv": 62,
+     "Zod 4": 191,
+     "Valibot": 250,
+     "ArkType": 100,
+     "afora blueprint": 161,
+     "afora Entity": 1571,
+     "Entity/Zod": 8.23,
+     "blueprint/Zod": 0.84,
+     "blueprint/Valibot": 0.64
+    },
+    "no-transform/invalid": {
+     "TypeBox compilado": 4430,
+     "Ajv": 91,
+     "Zod 4": 1428,
+     "Valibot": 525,
+     "ArkType": 8622,
+     "afora blueprint": 586,
+     "afora Entity": 1885,
+     "Entity/Zod": 1.32,
+     "blueprint/Zod": 0.41,
+     "blueprint/Valibot": 1.12
+    }
+   }
+  },
+  {
+   "runtime": "Node v24.22.3",
+   "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+   "os": "linux x64",
+   "scenarios": {
+    "flat/valid": {
+     "TypeBox compilado": 64,
+     "Ajv": 66,
+     "Zod 4": 411,
+     "Valibot": 649,
+     "ArkType": 3734,
+     "afora blueprint": 289,
+     "afora Entity": 1217,
+     "Entity/Zod": 2.96,
+     "blueprint/Zod": 0.7,
+     "blueprint/Valibot": 0.45
+    },
+    "flat/invalid": {
+     "TypeBox compilado": 4985,
+     "Ajv": 134,
+     "Zod 4": 1520,
+     "Valibot": 1477,
+     "ArkType": 15285,
+     "afora blueprint": 961,
+     "afora Entity": 2764,
+     "Entity/Zod": 1.82,
+     "blueprint/Zod": 0.63,
+     "blueprint/Valibot": 0.65
+    },
+    "api-payload/valid": {
+     "TypeBox compilado": 948,
+     "Ajv": 1089,
+     "Zod 4": 3828,
+     "Valibot": 3998,
+     "ArkType": 30098,
+     "afora blueprint": 2194,
+     "afora Entity": 4062,
+     "Entity/Zod": 1.06,
+     "blueprint/Zod": 0.57,
+     "blueprint/Valibot": 0.55
+    },
+    "api-payload/invalid": {
+     "TypeBox compilado": 19486,
+     "Ajv": 678,
+     "Zod 4": 10221,
+     "Valibot": 4547,
+     "ArkType": 57539,
+     "afora blueprint": 3928,
+     "afora Entity": 5937,
+     "Entity/Zod": 0.58,
+     "blueprint/Zod": 0.38,
+     "blueprint/Valibot": 0.86
+    },
+    "no-transform/valid": {
+     "TypeBox compilado": 64,
+     "Ajv": 64,
+     "Zod 4": 199,
+     "Valibot": 553,
+     "ArkType": 116,
+     "afora blueprint": 196,
+     "afora Entity": 958,
+     "Entity/Zod": 4.81,
+     "blueprint/Zod": 0.98,
+     "blueprint/Valibot": 0.35
+    },
+    "no-transform/invalid": {
+     "TypeBox compilado": 4883,
+     "Ajv": 135,
+     "Zod 4": 1309,
+     "Valibot": 1540,
+     "ArkType": 11645,
+     "afora blueprint": 944,
+     "afora Entity": 2597,
+     "Entity/Zod": 1.98,
+     "blueprint/Zod": 0.72,
+     "blueprint/Valibot": 0.61
+    }
+   }
+  }
+ ]
+}
