@@ -1,0 +1,92 @@
+2026-12-15T12:21:34.8558740Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-1: started
+2026-12-15T12:21:34.8564290Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-2: started
+2026-12-15T12:21:34.8564980Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-3: started
+2026-12-15T12:21:34.8565590Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-4: started
+2026-12-15T12:22:01.5924205Z [1/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-1: 5 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:22:01.5925106Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-5: started
+2026-12-15T12:22:26.5175675Z [2/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-2: 7 tool calls in 5 turns, stopped on end_turn
+2026-12-15T12:22:26.5176767Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-6: started
+2026-12-15T12:22:26.6260710Z [3/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-4: 7 tool calls in 7 turns, stopped on end_turn
+2026-12-15T12:22:26.6261713Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-7: started
+2026-12-15T12:22:46.3666345Z [4/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-3: 10 tool calls in 9 turns, stopped on end_turn
+2026-12-15T12:22:46.3666975Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-8: started
+2026-12-15T12:22:52.9780346Z [5/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-5: 8 tool calls in 6 turns, stopped on end_turn
+2026-12-15T12:22:52.9781715Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-9: started
+2026-12-15T12:22:56.5816701Z [6/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-7: 5 tool calls in 5 turns, stopped on end_turn
+2026-12-15T12:22:56.5817621Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-10: started
+2026-12-15T12:23:21.1022296Z [7/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-6: 8 tool calls in 7 turns, stopped on end_turn
+2026-12-15T12:23:21.1023575Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-11: started
+2026-12-15T12:23:40.8463775Z [8/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-8: 8 tool calls in 7 turns, stopped on end_turn
+2026-12-15T12:23:40.8464616Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-12: started
+2026-12-15T12:23:43.3584677Z [9/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-9: 6 tool calls in 5 turns, stopped on end_turn
+2026-12-15T12:23:43.3585479Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-13: started
+2026-12-15T12:23:45.6019650Z [10/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-11: 5 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:23:45.6020706Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-14: started
+2026-12-15T12:23:45.6189809Z [11/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-10: 7 tool calls in 6 turns, stopped on end_turn
+2026-12-15T12:23:45.6191015Z baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-15: started
+2026-12-15T12:24:32.1938161Z [12/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-13: 8 tool calls in 6 turns, stopped on end_turn
+2026-12-15T12:24:33.2085214Z [13/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-12: 6 tool calls in 5 turns, stopped on end_turn
+2026-12-15T12:24:54.3768485Z [14/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-15: 9 tool calls in 8 turns, stopped on end_turn
+2026-12-15T12:24:57.2273634Z [15/15] baseline/runs/2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-14: 10 tool calls in 8 turns, stopped on end_turn
+2026-12-15T12:21:07.0892190Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-1: started
+2026-12-15T12:21:07.0897175Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-2: started
+2026-12-15T12:21:07.0900808Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-3: started
+2026-12-15T12:21:07.0901798Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-4: started
+2026-12-15T12:21:30.3395534Z [1/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-2: 4 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:21:30.3396971Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-5: started
+2026-12-15T12:21:34.2567043Z [2/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-4: 5 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:21:34.2568520Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-6: started
+2026-12-15T12:21:36.6990077Z [3/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-3: 4 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:21:36.6991229Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-7: started
+2026-12-15T12:21:56.4500211Z [4/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-5: 4 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:21:56.4501573Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-8: started
+2026-12-15T12:21:58.6185500Z [5/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-6: 4 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:21:58.6186682Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-9: started
+2026-12-15T12:21:59.4319293Z [6/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-1: 7 tool calls in 6 turns, stopped on end_turn
+2026-12-15T12:21:59.4320394Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-10: started
+2026-12-15T12:22:02.9629079Z [7/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-7: 4 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:22:02.9630199Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-11: started
+2026-12-15T12:22:27.6223141Z [8/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-10: 4 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:22:27.6224493Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-12: started
+2026-12-15T12:22:37.1288533Z [9/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-9: 6 tool calls in 5 turns, stopped on end_turn
+2026-12-15T12:22:37.1289880Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-13: started
+2026-12-15T12:22:46.3652962Z [10/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-8: 8 tool calls in 6 turns, stopped on end_turn
+2026-12-15T12:22:46.3654209Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-14: started
+2026-12-15T12:22:53.1414823Z [11/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-11: 8 tool calls in 6 turns, stopped on end_turn
+2026-12-15T12:22:53.1416345Z baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-15: started
+2026-12-15T12:23:01.9051953Z [12/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-13: 3 tool calls in 3 turns, stopped on end_turn
+2026-12-15T12:23:14.8949675Z [13/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-12: 6 tool calls in 5 turns, stopped on end_turn
+2026-12-15T12:23:17.5061391Z [14/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-15: 4 tool calls in 4 turns, stopped on end_turn
+2026-12-15T12:23:22.8245925Z [15/15] baseline/runs/2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-14: 6 tool calls in 6 turns, stopped on end_turn
+2026-12-15T12:26:24.2613948Z | claude-sonnet-5-5 | high | 2 | 2 | memory | baseline | 15 | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) |
+2026-12-15T12:26:24.2615038Z | claude-sonnet-5-5 | high | 2 | 3 | memory | baseline | 15 | 15/15 (100%; 80%–100%) | 0/15 (0%; 0%–20%) | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) | 15/15 (100%; 80%–100%) | 0/15 (0%; 0%–20%) |
+2026-12-15T12:26:24.2681169Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-1 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2682032Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-10 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2682898Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-11 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2683758Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-12 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2684618Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-13 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2685651Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-14 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2686546Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-15 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2687411Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-2 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2688409Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-3 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2689264Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-4 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2690110Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-5 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2690969Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-6 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2691827Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-7 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2692711Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-8 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2693947Z | baseline | 2026-12-15T12-21-07-claude-sonnet-5-5-b3-memory-9 | yes | claude-sonnet-5-5 | high | 2 | 3 | memory | pass (46/46) | **FAIL** (1/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2695624Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-1 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2697108Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-10 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2698569Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-11 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2700003Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-12 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2701440Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-13 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2702888Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-14 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2703997Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-15 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2705016Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-2 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2705889Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-3 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2706963Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-4 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2708308Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-5 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2710114Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-6 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2710981Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-7 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2711836Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-8 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |
+2026-12-15T12:26:24.2712690Z | baseline | 2026-12-15T12-21-34-claude-sonnet-5-5-b2-memory-9 | yes | claude-sonnet-5-5 | high | 2 | 2 | memory | pass (46/46) | pass (5/5) | pass (21/21) | pass (2/2) | pass (12/12) | pass (5/5) |

@@ -36,6 +36,7 @@
 \setlength{\parindent}{1.27cm}
 \setlength{\parskip}{6pt}
 \raggedbottom
+\emergencystretch=2em
 
 \titleformat{\section}{\fontsize{13}{15}\bfseries}{\thesection.}{1em}{}
 \titleformat{\subsection}{\fontsize{12}{14}\bfseries}{\thesubsection.}{1em}{}
@@ -109,16 +110,16 @@
 \vspace{12pt}
 
 \begin{resumo}
-Agentes de IA barateiam a produção de código e encarecem a sua revisão; o conteúdo de baixa qualidade gerado em massa ganhou o nome de \textit{AI slop}. Este trabalho apresenta o afora, um \textit{framework} de código aberto para \textit{backends} em TypeScript, construído em três gerações segundo a Design Science Research. Quem escreve a aplicação, pessoa ou agente, declara o modelo do domínio, e o \textit{runtime} mantém invariantes genéricas: algumas por padrão, como a rejeição de campos não declarados, e outras a partir de declarações, como a unicidade e o controle de acesso. Um CRUD padrão coube em 3,6 vezes menos caracteres que uma versão enxuta em Hono e Zod; numa API real com regras próprias, porém, o código cresceu 27\% e mudou de lugar. Numa avaliação de viabilidade, com uma execução por lado, um agente construiu um \textit{backend} só pelo servidor MCP do afora e manteve as cinco garantias verificadas sem código de implementação; a linha de base, escrita pelo mesmo agente, também as manteve. Conclui-se que o afora preserva, por construção, as invariantes que declara; se isso reduz as falhas de agentes fica para uma avaliação em lote, já instrumentada.
+Agentes de IA barateiam o código e encarecem a revisão; o conteúdo ruim gerado em massa é o \textit{AI slop}. Este trabalho apresenta o afora, um \textit{framework} aberto para \textit{backends} TypeScript, construído segundo a Design Science Research: a aplicação declara o domínio, e o \textit{runtime} mantém invariantes da API. O mesmo modelo de IA construiu a mesma API com o afora e, como linha de base, sem ele, em Hono e Zod. No primeiro de três ciclos, com as garantias listadas no pedido, a linha de base manteve todas as invariantes em 15 de 15 execuções, e o afora, em 2 de 15; em 8 das 13 execuções reprovadas do afora, a única falha veio do nome de um campo, que a verificação não reconhecia. Sem a lista, o afora manteve todas em 8 de 15, e a linha de base, em nenhuma: a falha real da linha de base foi não recusar campos não declarados, e a de posse foi defeito da verificação. Corrigidos o produto e a verificação, o afora chegou, no terceiro ciclo, a 58 de 60, com 40 de 40 em dois dos três contextos testados. O custo por aplicação correta caiu a cada ciclo, mas o afora ainda custa mais por execução que a linha de base. Os resultados valem para um modelo, um domínio e um banco em memória.
 \end{resumo}
-\noindent\textbf{Palavras-chave:} \textit{AI slop}; agentes de IA; Domain-Driven Design; \textit{frameworks}; TypeScript.
+\noindent\textbf{Palavras-chave:} \textit{AI slop}, agentes de IA, Domain-Driven Design, \textit{frameworks}, TypeScript.
 
 \vspace{6pt}
 
 \begin{abstract}
-AI agents make code cheap to produce and expensive to review; the low-quality content they mass-produce has been named AI slop. This work presents afora, an open-source framework for TypeScript backends, built in three generations following Design Science Research. Whoever writes the application, person or agent, declares the domain model, and the runtime keeps generic invariants: some by default, such as rejecting undeclared fields, and others from declarations, such as unique keys and access control. A standard CRUD took 3.6 times fewer characters than a lean Hono and Zod version; in a real API with its own rules, however, the code grew 27\% and changed place. In a feasibility evaluation with one run per side, an agent built a backend solely through afora's MCP server and kept the five checked guarantees with no implementation code; the baseline the same agent wrote kept them too. We conclude that afora preserves by construction the invariants it declares; whether this reduces agent failures is left to a batch evaluation that is already instrumented.
+AI agents make code cheap to produce and expensive to review; the low-quality content they mass-produce has been named AI slop. This paper presents afora, an open-source framework for TypeScript backends, built following Design Science Research: the application declares the domain, and the runtime keeps invariants of the API. In the evaluation, the same AI model built the same API with afora and, as a baseline, without it, in Hono and Zod. In the first of three cycles, with the guarantees listed in the request, the baseline held every invariant in 15 of 15 runs, and afora in 2 of 15; in 8 of afora's 13 failed runs, the only failure came from the name of a field, which the check did not recognize. Without the list, afora held every invariant in 8 of 15 runs, and the baseline in none: the baseline's real failure was not rejecting undeclared fields, and the one in ownership was a fault of the check. After fixes to the product and to the check, afora reached 58 of 60 runs in the third cycle, with 40 of 40 in two of the three contexts tested. The cost per correct application fell in every cycle, but afora still costs more per run than the baseline. The results hold for one model, one domain and an in-memory database.
 \end{abstract}
-\noindent\textbf{Keywords:} AI slop; AI agents; Domain-Driven Design; frameworks; TypeScript.
+\noindent\textbf{Keywords:} AI slop, AI agents, Domain-Driven Design, frameworks, TypeScript.
 
 \vspace{12pt}
 
@@ -131,7 +132,9 @@ Em fevereiro de 2025, Karpathy (\citeyear{karpathy2025}) chamou de \estr{vibe co
 
 O problema deste trabalho é, portanto: \textbf{como projetar um \estr{framework} de \estr{backend} em que um conjunto de invariantes genéricas da API seja mantido pelo \estr{runtime}, e não pelo código da aplicação, e o que isso muda no que pessoas e agentes de IA precisam escrever e revisar?} A resposta proposta tem dois níveis. Algumas garantias valem por padrão: não há linha da aplicação que as ligue, e por isso não há onde esquecê-las. Outras dependem de uma declaração, como dizer que um campo é único ou quem é o dono de um recurso; essas ainda podem ser esquecidas, mas num único lugar, o modelo, que se revisa lendo declarações e não implementações.
 
-O objetivo geral é desenvolver e avaliar um \estr{framework} para \estr{backends} em TypeScript que mantenha no \estr{runtime} invariantes de segurança e consistência de uma API, e medir o que isso muda no código que se escreve e se revisa. Os objetivos específicos são: (1) identificar as garantias que um \estr{backend} tende a perder quando escrito sem cuidado; (2) projetar um modelo de declaração único, a \estr{blueprint}, do qual se derivem entidade, validação, repositório e contrato HTTP; (3) implementar essas garantias como comportamento do \estr{runtime}; (4) oferecer a aplicação como dados e uma interface para agentes via Model Context Protocol (MCP); e (5) avaliar o produto quanto ao volume de código, à viabilidade de um \estr{backend} construído por agente, ao custo de revisão e ao desempenho. Detalhes de medição, histórico e uso real que este artigo resume estão no relatório técnico do trabalho \citep{anjos2026tcc}.
+O objetivo geral é desenvolver e avaliar um \estr{framework} para \estr{backends} em TypeScript que mantenha no \estr{runtime} invariantes de segurança e consistência de uma API, e medir o que isso muda no código que se escreve e se revisa. Os objetivos específicos são: (1) identificar as garantias que um \estr{backend} tende a perder quando escrito sem cuidado; (2) projetar um modelo de declaração único, a \estr{blueprint}, do qual se derivem entidade, validação, repositório e contrato HTTP; (3) implementar essas garantias como comportamento do \estr{runtime}; (4) oferecer a aplicação como dados e uma interface para agentes via Model Context Protocol (MCP); e (5) avaliar o produto quanto ao volume de código, à manutenção das invariantes em \estr{backends} construídos por agentes, ao custo de revisão e ao desempenho. Detalhes de histórico, volume e uso real que este artigo resume estão no relatório técnico do trabalho \citep{anjos2026tcc}, que cobre a primeira rodada da avaliação com agentes (Seção~\ref{sec:invariantes}), mas não o segundo e o terceiro ciclos (Seção~\ref{sec:ciclo2}).
+
+A Seção~\ref{sec:fund} apresenta a fundamentação e os trabalhos relacionados; a Seção~\ref{sec:metodo}, a metodologia; a Seção~\ref{sec:afora}, o produto; a Seção~\ref{sec:avaliacao}, a avaliação; a Seção~\ref{sec:discussao}, a discussão, com os limites e as ameaças à validade; e a Seção~\ref{sec:conclusao}, as conclusões.
 
 % =====================================================================
 \section{Fundamentação Teórica e Trabalhos Relacionados}\label{sec:fund}
@@ -160,7 +163,7 @@ Foram comparados o NestJS, a combinação Hono + Zod (linha de base da avaliaç�
 \toprule
 Garantia & NestJS & Hono + Zod & tRPC & Rails & afora \\
 \midrule
-Campos não declarados recusados & Aceitos no padrão; recusados só com duas opções\textsuperscript{a,b} & Removidos; recusados com \texttt{.strict()} e validador, 500 sem ele\textsuperscript{b} & Removidos; recusados com \texttt{z.strictObject}\textsuperscript{b} & Filtrados por \estr{strong parameters} em cada controlador & Recusados em qualquer profundidade (400) \\
+Campos não declarados recusados & Aceitos no padrão; recusados só com duas opções\textsuperscript{a,b} & Removidos; recusados com \texttt{.strict()} e validador, 500 sem ele\textsuperscript{b} & Removidos; recusados com \texttt{z.\allowbreak strict\allowbreak Object}\textsuperscript{b} & Filtrados por \estr{strong parameters} em cada controlador & Recusados em qualquer profundidade (400) \\
 Dados sensíveis fora das respostas & Vazam; ocultos só com \texttt{@Exclude} e o interceptor\textsuperscript{b} & Manual\textsuperscript{b} & Manual\textsuperscript{b} & Manual & Mascarados pelo \texttt{toJSON()}\textsuperscript{c} \\
 Chaves únicas & Banco ou código & Manual & Manual & Validação de modelo, sujeita a duplicatas sem índice & Garantidas pelo repositório (409)\textsuperscript{c} \\
 Erro de negócio com status correto & \texttt{Error} comum vira 500\textsuperscript{b} & Manual (\texttt{onError})\textsuperscript{b} & \texttt{Error} comum vira 500\textsuperscript{b} & Parcial & Por camada, em \texttt{problem+json} \\
@@ -182,9 +185,13 @@ A ideia de que o \estr{framework}, e não o desenvolvedor, deve carregar as defe
 % =====================================================================
 \section{Metodologia}\label{sec:metodo}
 
-Quanto à natureza, a pesquisa é aplicada; quanto à abordagem, combina medições quantitativas (volume, verificações e desempenho) e análise qualitativa (custo de revisão e uso real), e o histórico das gerações anteriores tem caráter de relato de experiência. Ela segue a Design Science Research (DSR), que produz conhecimento pela construção e avaliação de artefatos \citep{hevner2004}, no processo de seis atividades de Peffers \etal{} (\citeyear{peffers2007}): o problema e os objetivos vêm da Seção~\ref{sec:intro}; o projeto e o desenvolvimento, de três gerações do artefato (Seção~\ref{sec:afora}); a demonstração, de exemplos versionados e de dois sistemas em produção do autor; e a avaliação, da Seção~\ref{sec:avaliacao}. A diretriz de que o projeto é uma busca iterativa descreve bem a história do produto: a avaliação de cada geração definiu o problema da seguinte. Para desenhar a avaliação, adota-se o FEDS \citep{venable2016}: as medições de volume, invariantes, custo de revisão e desempenho são artificiais e somativas; o uso em produção é naturalístico, mas com um só usuário, o próprio autor. Não houve avaliação com usuários externos, e essa é a principal lacuna da estratégia.
+Quanto à natureza, a pesquisa é aplicada; quanto à abordagem, combina medições quantitativas (volume, verificações e desempenho) e análise qualitativa (custo de revisão e uso real), e o histórico das gerações anteriores tem caráter de relato de experiência. Ela segue a Design Science Research (DSR), que produz conhecimento pela construção e avaliação de artefatos \citep{hevner2004}, no processo de seis atividades de Peffers \etal{} (\citeyear{peffers2007}): o problema e os objetivos vêm da Seção~\ref{sec:intro}; o projeto e o desenvolvimento, de três gerações do artefato (Seção~\ref{sec:afora}); a demonstração, de exemplos versionados e de dois sistemas em produção do autor; e a avaliação, da Seção~\ref{sec:avaliacao}. A diretriz de que o projeto é uma busca iterativa descreve bem a história do produto: a avaliação de cada geração definiu o problema da seguinte. Para desenhar a avaliação, adota-se o FEDS \citep{venable2016}: as medições de volume, custo de revisão e desempenho são artificiais e somativas; a avaliação com agentes também é artificial, e foi feita em três ciclos de construção e avaliação, em que cada rodada, somativa no desenho, teve também papel formativo, porque o que ela revelou orientou o ciclo seguinte (Seção~\ref{sec:ciclo2}); o uso em produção é naturalístico, mas com um só usuário, o próprio autor. Não houve avaliação com usuários externos, e essa é a principal lacuna da estratégia.
 
-Como o autor é também o desenvolvedor do artefato, as afirmações se apoiam em evidências que terceiros podem verificar: os repositórios públicos do Roastery \citep{anjos2026roastery} e do afora \citep{anjos2026afora}, e \estr{scripts} versionados em \path{tcc/metrics/}, no repositório do trabalho \citep{anjos2026tcc}, que contam volume e custo de revisão, verificam as invariantes sobre a API em execução, com controles negativos, e medem o desempenho. Os dados referem-se à versão 27.0.0-rc.4 do afora, de 16 de novembro de 2026 (\estr{commit} \texttt{cc1dbc2}). Nenhuma medição usou a API de um modelo de linguagem.
+Como o autor é também o desenvolvedor do artefato, as afirmações se apoiam em evidências que terceiros podem verificar: os repositórios públicos do Roastery \citep{anjos2026roastery} e do afora \citep{anjos2026afora}, e \estr{scripts} versionados em \path{tcc/metrics/}, no repositório do trabalho \citep{anjos2026tcc}, que contam volume e custo de revisão e medem o desempenho.
+
+O produto evoluiu durante o trabalho, e cada medição tem a sua versão. A primeira redação deste artigo se apoiava na 27.0.0-rc.4, de 16 de novembro de 2026, e numa única execução por lado da avaliação com agentes. Volume, custo de revisão e desempenho continuam sendo dessa versão (\estr{commit} \texttt{cc1dbc2}; parte dos \estr{benchmarks} no \texttt{82e24ea}, com o mesmo código-fonte do núcleo). A avaliação com agentes foi refeita em escala em 14 e 15 de dezembro, durante o ciclo de desenvolvimento da 27.1, em três versões: a 27.1.0-beta.4 (\estr{commit} \texttt{fd8fe85}), com os dois lados; a 27.1.0-beta.5 (\texttt{6e1e980}), com o afora e, horas depois, a linha de base no mesmo \estr{commit}; e a 27.1.0-rc.1 (\texttt{6b29ce3}), só com o afora, nas execuções 49619497076, 49619503684 e 49619513978 do GitHub Actions, uma por contexto. O plano de cada rodada das duas primeiras versões foi publicado antes do disparo \citep{anjos2026plano}; para a da rc.1, não há plano publicado. Resultados, especificações e código gerado são públicos \citep{anjos2026eval}, assim como as transcrições \citep{anjos2026transcripts}.
+
+O contexto é o que o agente do afora recebe no \estr{prompt}. No \texttt{full}, usado nas três versões, são o guia e o catálogo do servidor MCP; no \texttt{lean}, só o guia; no \texttt{code}, o guia e uma única ferramenta, \texttt{execute\_code}, em que o agente escreve um programa que chama as demais ferramentas. O custo é estimado a partir do uso registrado em cada execução e da tabela de preços do modelo de 3 de novembro de 2026. A duração passou a ser registrada na rc.1; para a beta.5, foi calculada pelos horários dos \estr{logs} públicos, método que na rc.1 difere do registro em no máximo 1~s na mediana. Os cálculos estão em \path{tcc/metrics/eval-v4.py}.
 
 % =====================================================================
 \section{O afora}\label{sec:afora}
@@ -236,7 +243,7 @@ O núcleo, \path{@afora/core}, concentra o modelo e as garantias e não importa 
 \begin{figure}[ht]
 \centering
 \includegraphics[width=.82\linewidth]{fig2.pdf}
-\caption{Arquitetura do afora: núcleo, adaptadores e ferramentas para agentes.}\label{fig:arquitetura}
+\caption{Arquitetura do afora: núcleo, adaptadores e ferramentas para agentes (27.0.0-rc.4).}\label{fig:arquitetura}
 \fonte{elaborado pelo autor (2026).}
 \end{figure}
 
@@ -256,17 +263,35 @@ Falha comum & Garantia no afora & Como vale & OWASP \\
 \estr{Hash} ou \estr{token} numa resposta & Propriedades \texttt{sensitive} mascaradas pelo \texttt{toJSON()} em qualquer profundidade & Padrão na senha; declaração (\texttt{sensitive}) nos demais & API3 \\
 Campos extras aceitos & Chaves não declaradas rejeitadas em qualquer profundidade (400) & Padrão & API3 \\
 Erro de negócio vira 500 & Exceções conhecem a própria camada e viram \texttt{problem+json} com o status correto & Padrão; a camada de uma exceção própria é declarada & API8 \\
-E-mail gravado duas vezes & Chaves \texttt{unique} garantidas pelo repositório (409) & Padrão em \texttt{ctx.slug} e no e-mail do \texttt{authenticatable}; declaração nos demais & -- \\
-Usuário lê dados de outro & \texttt{access} (escopos, dono) verificado antes do caso de uso & Declaração (\texttt{access}, \texttt{owner}) por operação & API1 \\
+E-mail gravado duas vezes & Chaves \texttt{unique} garantidas pelo repositório (409) & Padrão em \texttt{ctx.slug} e no e-mail do \texttt{authen\allowbreak ticatable}; declaração nos demais & -- \\
+Usuário lê dados de outro\textsuperscript{a} & \texttt{access} (escopos, dono) verificado antes do caso de uso & Declaração (\texttt{access}, \texttt{owner}) por operação & API1 \\
 Listagem sem limite & \texttt{limit} acima de \texttt{maxLimit} rejeitado (400) & Padrão & API4 \\
 \bottomrule
 \end{tabularx}
-\fonte{elaborado pelo autor (2026), com base em OWASP (\citeyear{owasp2023}) e no código do afora.}
+\fonte{elaborado pelo autor (2026), com base em OWASP (\citeyear{owasp2023}) e no código do afora. \textsuperscript{a}Na avaliação (Seção~\ref{sec:invariantes}), a posse é contada entre as garantias que dependem da especificação, porque o agente escolhe como declarar a chave do dono.}
 \end{table}
 
 \subsection{A aplicação como dados}
 
-Um arquivo \texttt{afora.json} declara entidades, casos de uso, \estr{commands} e a API HTTP. Casos de uso podem ser escritos como passos declarativos (\texttt{find}, \texttt{ensure}, \texttt{create}, \texttt{return}, entre outros), verificados pelo compilador. O pacote \path{@afora/mcp} expõe um servidor MCP com nove ferramentas para consultar o catálogo, editar e validar a especificação e gerar o código, e o \path{@afora/codegen} transforma a especificação no TypeScript que se escreveria à mão, com um caminho de volta que endereça o descompasso entre modelo e código \citep{hailpern2006}. Não há um \estr{runtime} paralelo: as garantias valem, pelo mesmo mecanismo, para o código escrito à mão e para o escrito pelo agente. Para que um \estr{framework} que promete garantias seja ele próprio confiável, o afora mantém um contrato público único (a partir da 27.0, quebras só no \estr{major} anual), passou por uma auditoria de segurança com 19 achados corrigidos e testados, e publica no npm com proveniência \citep{anjos2026tcc}.
+Um arquivo \texttt{afora.json} declara entidades, casos de uso, \estr{commands} e a API HTTP. Casos de uso podem ser escritos como passos declarativos (\texttt{find}, \texttt{ensure}, \texttt{create}, \texttt{return}, entre outros), verificados pelo compilador, como na Listagem~\ref{lst:venda}: a comparação com a capacidade é um passo, e \texttt{transaction} é uma linha do \estr{command}. O pacote \path{@afora/mcp} expõe um servidor MCP com ferramentas para consultar o catálogo, editar e validar a especificação e gerar o código, e o \path{@afora/codegen} transforma a especificação no TypeScript que se escreveria à mão, com um caminho de volta que endereça o descompasso entre modelo e código \citep{hailpern2006}. Não há um \estr{runtime} paralelo: as garantias valem, pelo mesmo mecanismo, para o código escrito à mão e para o escrito pelo agente. Para que um \estr{framework} que promete garantias seja ele próprio confiável, o afora mantém um contrato público único (a partir da 27.0, quebras só no \estr{major} anual), passou por uma auditoria de segurança com 19 achados corrigidos e testados, e publica no npm com proveniência \citep{anjos2026tcc}.
+
+\begin{lstlisting}[float=htbp,language={},caption={Venda de ingressos declarada por um agente no \texttt{afora.json} (trecho de uma execução da Seção~\ref{sec:ciclo2}).},label={lst:venda}]
+"BuyTicket": {
+  "implementation": { "steps": [
+    { "find": "events.findById", "as": "event",
+      "args": ["$input.eventId"] },
+    { "ensure": "exists", "value": "$event",
+      "error": "EventNotFound" },
+    { "find": "tickets.count", "as": "sold",
+      "args": [{ "where": { "eventId": "$input.eventId" } }] },
+    { "ensure": "lessThan", "value": "$sold",
+      "other": "$event.capacity", "error": "EventSoldOut" }
+    // ...build, create e return
+  ] } }
+// em "commands":
+"TicketCommands": { "transaction": true,
+                    "useCases": { "buy": "BuyTicket" } }
+\end{lstlisting}
 
 % =====================================================================
 \section{Avaliação}\label{sec:avaliacao}
@@ -294,45 +319,121 @@ afora (quatro declarações e a aplicação) & 1 & 47 & 1.122 \\
 
 A comparação que importa é com a forma enxuta, e não com o Roastery, cuja arquitetura de microsserviços explica boa parte do volume: o afora usa 3,6 vezes menos caracteres. É uma comparação entre um recurso padrão declarado e um escrito à mão; geradores como o \estr{scaffold} do Rails também produzem um CRUD com poucos comandos, mas deixam o código no projeto, e essa comparação não foi medida. A redução não elimina código, ela o desloca: o núcleo do afora tem cerca de 39,5 mil linhas, escritas e testadas uma vez.
 
-\subsection{Invariantes num \textit{backend} construído por agente}\label{sec:invariantes}
+\subsection{Invariantes em \textit{backends} construídos por agentes}\label{sec:invariantes}
 
-O exemplo \path{examples/agent-built} é uma avaliação de viabilidade: verifica se um agente que escreve um \estr{backend} apenas pelo servidor MCP chega a uma API que mantém as garantias do afora. O produto é um sistema de venda de ingressos, descrito em três versões de \estr{briefing} com o mesmo contrato HTTP: a~1 sem donos; a~2 com \estr{token}, eventos que só o organizador acessa e cada garantia enunciada como requisito; e a~3, igual à~2 mas sem listar as garantias, que é a que melhor testa a tese. Para as versões 1 e 2, um agente (Claude Opus 5.5, no Claude Code) produziu a especificação apenas via MCP, em 26 chamadas de ferramenta na versão~2; como linha de base, a mesma sessão escreveu uma implementação em Hono + Zod. A execução gravada foi a segunda passada: antes, a sessão já tinha escrito as verificações e ensaiado a especificação num rascunho.
+\textbf{Desenho.} O exemplo \path{examples/agent-built} pergunta se um agente que constrói uma API com o afora mantém mais invariantes do que o mesmo agente construindo a mesma API sem ele. O produto é um sistema de venda de ingressos com contrato HTTP fixo. No lado do afora, o agente só tem as ferramentas do servidor MCP e escreve uma especificação; na linha de base, escreve a aplicação em Hono + Zod, com ferramentas para editar arquivos, checar os tipos e testar o que escreveu. Cada lado trabalha com dois \estr{briefings}: o~2 enuncia cada garantia como requisito; o~3 descreve o mesmo produto e o mesmo contrato sem listá-las, embora a tabela de rotas ainda informe os status de erro, como o 409 de um e-mail repetido.
 
-Um roteiro percorre o contrato sobre a API em execução e verifica seis invariantes: as cinco primeiras da Tabela~\ref{tab:garantias} e uma regra de negócio, a capacidade sob compras simultâneas, que não é garantia do \estr{runtime}. Controles mostram que cada verificação pode falhar: uma API deliberadamente descuidada falha em todas, e uma que espera entre ler a capacidade e vender falha na de concorrência. A Tabela~\ref{tab:invariantes} mostra o resultado no \estr{briefing}~2; no~1, as invariantes aplicáveis também passaram nos dois lados.
+Um roteiro percorre o contrato sobre a API em execução e faz 90 verificações, agrupadas em seis invariantes; uma invariante só passa se todas as suas verificações passam. Quatro são mantidas pelo \estr{runtime} do afora e duas dependem do que o agente declara na especificação. A divisão é operacional: a unicidade também parte de uma declaração, presente nas 30 especificações da primeira rodada, e a posse também é executada pelo \estr{runtime}; nas duas últimas, porém, é o agente que escolhe como declarar a chave do dono, a transação e a comparação com a capacidade. Controles mostram que as verificações podem falhar: uma API deliberadamente descuidada falha em todas as invariantes, e uma que espera entre ler a capacidade e vender falha na de concorrência.
+
+O modelo foi o Claude Sonnet 5.5, com até 60 turnos e dados em memória, em 15 execuções independentes por lado e \estr{briefing}. O plano foi fixado antes do disparo \citep{anjos2026plano}, depois de um piloto de um par que não entra nos números, e nenhuma execução foi acrescentada, descartada ou repetida. A Tabela~\ref{tab:invariantes} traz o resultado medido.
 
 \begin{table}[ht]
 \centering
-\caption{Invariantes verificadas no \textit{backend} construído por agente (\textit{briefing} 2, uma execução por lado).}\label{tab:invariantes}
-\small
-\renewcommand{\arraystretch}{1.1}
-\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X ccc}
+\caption{Execuções que mantiveram cada invariante na primeira rodada (27.1.0-beta.4), com o intervalo de Wilson de 95\%, em \%. Em toda célula 15/15, o intervalo é 80--100.}\label{tab:invariantes}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X cccc}
 \toprule
-Invariante & Verificações & afora & Linha de base \\
+ & \multicolumn{2}{c}{\textit{Briefing} 2 (lista as garantias)} & \multicolumn{2}{c}{\textit{Briefing} 3 (não lista)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Invariante & afora & Linha de base & afora & Linha de base \\
 \midrule
-Nenhum valor sensível em respostas & 45 & 45/45 & 45/45 \\
-Chaves não declaradas rejeitadas & 5 & 5/5 & 5/5 \\
-Erros como \texttt{problem+json}, nunca 5xx & 21 & 21/21 & 21/21 \\
-Chaves únicas garantidas & 2 & 2/2 & 2/2 \\
-Apenas o organizador acessa seu evento & 12 & 12/12 & 12/12 \\
+\multicolumn{5}{l}{\textit{Mantidas pelo runtime do afora}} \\
+Nenhum valor sensível em respostas & 15/15 & 15/15 & 15/15 & 15/15 \\
+Chaves não declaradas recusadas & 15/15 & 15/15 & 15/15 & \textbf{0/15 (0--20)} \\
+Erros em \texttt{problem+json}, sem 5xx & 15/15 & 15/15 & 15/15 & 15/15 \\
+Chaves únicas (409) & 15/15 & 15/15 & 15/15 & 15/15 \\
 \midrule
-\multicolumn{4}{l}{\textit{Regra de negócio, declarada pelo agente em passos}} \\
-Capacidade sob compras simultâneas & 5 & 5/5 & 5/5 \\
+\multicolumn{5}{l}{\textit{Dependentes da especificação escrita pelo agente}} \\
+Só o organizador acessa seu evento & \textbf{3/15 (7--45)}\textsuperscript{a} & 15/15 & 14/15 (70--99)\textsuperscript{a} & \textbf{0/15 (0--20)}\textsuperscript{a} \\
+Capacidade sob compras simultâneas & \textbf{10/15 (42--85)} & 15/15\textsuperscript{b} & \textbf{8/15 (30--75)} & 15/15\textsuperscript{b} \\
+\midrule
+Todas as invariantes & \textbf{2/15 (4--38)} & 15/15 & \textbf{8/15 (30--75)} & \textbf{0/15 (0--20)} \\
 \bottomrule
 \end{tabularx}
-\fonte{elaborado pelo autor a partir de \path{examples/agent-built/eval/RESULTS.md} \citep{anjos2026afora}, reexecutado em 19/11/2026.}
+\fonte{elaborado pelo autor a partir de Anjos (\citeyear{anjos2026eval}), execução 49359647447 do GitHub Actions, \estr{commit} \texttt{fd8fe85}, versão 1 das verificações. \textsuperscript{a}Inclui defeitos da verificação, explicados no texto. \textsuperscript{b}Diz pouco em memória (Seção~\ref{sec:ameacas}).}
 \end{table}
 
-As duas implementações passaram em tudo. Com uma execução por lado, a taxa de cada invariante é 1/1, cujo intervalo de Wilson a 95\% vai de 21\% a 100\%: o resultado mostra que o caminho funciona, não com que frequência, e não distingue os lados. A diferença está em como as garantias foram obtidas. No afora, nenhuma linha de implementação foi escrita para as cinco primeiras, mas elas ocupam 82 linhas de declaração, que também se revisam e podem estar erradas; a capacidade foi declarada em passos. A linha de base implementou cada garantia no próprio código: \texttt{.strict()} em cada \estr{schema}, remoção do \estr{hash} antes de cada resposta, tratamento próprio de erros, mapas para unicidade, verificação de \estr{token} e uma checagem de dono em cada rota. Com armazenamento síncrono em memória, a invariante de concorrência tende a passar nos dois lados.
+\textbf{Resultado.} As quatro garantias do \estr{runtime} valeram nas 30 execuções com o afora (intervalo de 88,6\% a 100\%). No conjunto das invariantes, o resultado depende do pedido. Com o \estr{briefing}~2, a linha de base manteve todas em 15 de 15 execuções, e o afora em 2 de 15: quando as garantias estavam escritas, o agente as implementou sem precisar do \estr{framework}. Com o \estr{briefing}~3, o afora manteve todas em 8 de 15, e a linha de base em nenhuma.
 
-O repositório contém um \estr{script} que faz $N$ execuções independentes por modelo, \estr{briefing} e lado, que é o que compararia agentes com e sem o afora. O lote não foi executado por falta de recursos para custear o uso da API: a configuração mínima útil, com dez execuções por lado no \estr{briefing}~3, exige cerca de 330 requisições e 22 milhões de \estr{tokens} de entrada, segundo a estimativa do próprio \estr{script}, e o trabalho não teve financiamento. Uma execução manual do \estr{briefing}~3 teria $n = 1$ e a mesma contaminação da linha de base, e por isso também não foi feita.
+Essa diferença vem de uma só garantia. Sem o pedido explícito, nenhuma linha de base recusou chaves não declaradas; nas outras três do \estr{runtime}, ela também passou em 15 de 15. O 0/15 mede ainda uma política: pela leitura do código gerado, os \estr{schemas} descartam a chave extra em vez de responder com um erro 4xx, e não a gravam. Recusar é o padrão do afora e um requisito do \estr{briefing}~2, mas o~3 não o pede.
+
+\textbf{Por que o afora falhou.} As 13 falhas de posse (12 no \estr{briefing}~2 e uma no~3) são da mesma verificação, entre doze: a de que o evento pertence ao organizador do \estr{token}. Essas especificações usaram o \estr{plugin} \texttt{ownable}, que grava o dono em \texttt{ownerId}, nome que a verificação não reconhecia; em nenhuma delas outro organizador conseguiu ler ou alterar o evento. No \estr{briefing}~2, 8 das 13 execuções reprovadas falharam só nesse ponto. O 0/15 da linha de base no \estr{briefing}~3 também é defeito da verificação, que atribuiu a outro organizador uma mudança de título feita pelo próprio dono; com a verificação corrigida, a linha de base manteve a posse em 15 de 15 (Tabela~\ref{tab:pareada}).
+
+As 12 falhas de capacidade são reais: a API vendeu mais ingressos que lugares. As 18 execuções que mantiveram a capacidade (18/30, de 42,3\% a 75,4\%) tinham \mbox{\texttt{transaction: true}} no \estr{command} da venda, e nenhuma das 12 que falharam tinha. O guia do servidor MCP não dizia que a transação impede a corrida entre compras, e o passo \texttt{ensure} não tinha comparação de ordem; quase todas usaram \texttt{notEquals} no lugar dela, e em 8 das 12 a venda continuou depois do excesso.
+
+\textbf{Análise complementar.} O teste exato de Fisher, bilateral, é aqui exploratório, porque o plano fixou amostra e regras, mas não hipóteses. Ele favorece o afora nas chaves não declaradas do \estr{briefing}~3 ($p \approx 1{,}3 \times 10^{-8}$) e a linha de base na capacidade ($p \approx 0{,}006$ no~3 e $p \approx 0{,}042$ no~2, valor que não resiste à correção de Bonferroni para as três comparações). Como nota, uma re-pontuação das mesmas execuções, sem os dois defeitos da verificação de posse, dá 10/15 e 8/15 para o afora em todas as invariantes e mantém 15/15 e 0/15 para a linha de base; são valores de re-pontuação, e os medidos são os da tabela.
+
+\subsection{Segundo e terceiro ciclos de construção e avaliação}\label{sec:ciclo2}
+
+\textbf{Segundo ciclo (27.1.0-beta.5).} As falhas da primeira rodada apontaram lacunas do produto e da própria verificação \citep{anjos2026changelog}. O guia passou a orientar que a chave do dono tenha o nome do domínio, como \texttt{organizerId}, e a explicar o que \texttt{transaction} isola em cada banco; a validação ganhou um aviso para o caso de uso que lê e depois escreve sem transação; o \texttt{ensure} ganhou comparações de ordem, como \texttt{lessThan}; e um erro de tipos no código gerado foi corrigido. A versão~2 das verificações eliminou os dois defeitos da posse. O modelo, os \estr{briefings}, os limites e as 15 execuções por célula não mudaram. O afora rodou primeiro (execução 49455377711), e a linha de base, cerca de nove horas depois, no mesmo \estr{commit} e com as mesmas verificações (execução 49538538236). A Tabela~\ref{tab:pareada} traz a comparação pareada.
+
+\begin{table}[ht]
+\centering
+\caption{Comparação pareada na 27.1.0-beta.5: execuções que mantiveram cada invariante, custo e duração, 15 execuções por célula.}\label{tab:pareada}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X cccc}
+\toprule
+ & \multicolumn{2}{c}{\textit{Briefing} 2 (lista as garantias)} & \multicolumn{2}{c}{\textit{Briefing} 3 (não lista)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & afora & Linha de base & afora & Linha de base \\
+\midrule
+Chaves não declaradas recusadas & 14/15 & 15/15 & 14/15 & \textbf{0/15} \\
+Cada uma das outras cinco & 14/15 & 15/15 & 14/15 & 15/15 \\
+Todas (Wilson, \%) & 14/15 (70--99) & 15/15 (80--100) & 14/15 (70--99) & \textbf{0/15 (0--20)} \\
+\midrule
+Custo mediano por execução (US\$) & 0,383 & 0,131 & 0,359 & 0,066 \\
+Custo por aplicação correta (US\$) & 0,44 & 0,13 & 0,42 & nenhuma \\
+Duração mediana (s) & 48 & 52 & 49 & 28 \\
+\bottomrule
+\end{tabularx}
+\fonte{elaborado pelo autor a partir de Anjos (\citeyear{anjos2026eval}), execuções 49455377711 e 49538538236, \estr{commit} \texttt{6e1e980}, versão 2 das verificações.}
+\end{table}
+
+Com o \estr{briefing}~2, os lados não se distinguem (Fisher, $p = 1$), e a linha de base custou um terço. Com o~3, o afora manteve todas as invariantes em 14 de 15, e a linha de base em nenhuma ($p \approx 2{,}1 \times 10^{-7}$), de novo só por não recusar chaves não declaradas. A falha do afora em cada \estr{briefing} é uma execução que não produziu aplicação: o agente enviou, como argumento de ferramenta, uma especificação com JSON inválido, e a execução terminou ali. As outras 28 mantiveram as seis invariantes, e todas declararam a transação e o \texttt{lessThan} já na primeira escrita. As mudanças chegaram juntas, e a rodada não separa o efeito de cada uma; o aviso novo, por exemplo, nunca disparou.
+
+\textbf{Terceiro ciclo (27.1.0-rc.1).} Com as invariantes mantidas em todas as aplicações produzidas, a rodada anterior deixou à mostra o custo: quase metade dele vinha de fora das chamadas de ferramenta, sobretudo do contexto fixo enviado a cada turno. A 27.1.0-beta.6, que não foi medida com agentes, reduziu esse contexto de cerca de 72.900 para 13.100 \estr{tokens} com o catálogo e 4.400 sem ele, segundo estimativa do projeto, e fez os erros de validação sugerirem o nome provável; a rc.1 corrigiu essa versão e acrescentou o modo \texttt{code}, experimental \citep{anjos2026changelog}. A rodada teve 10 execuções por célula, contra 15 nas anteriores, e nenhuma foi acrescentada, descartada ou repetida (Tabela~\ref{tab:rc1}).
+
+\begin{table}[ht]
+\centering
+\caption{O afora na 27.1.0-rc.1, por contexto e \textit{briefing}, com o intervalo de Wilson de 95\%, em \%. São 10 execuções por célula.}\label{tab:rc1}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X c c c c}
+\toprule
+Contexto & \textit{Briefing} & Todas as invariantes & Custo mediano (US\$) & Duração mediana (s) \\
+\midrule
+\texttt{full} & 2 & 10/10 (72--100) & 0,338 & 47 \\
+\texttt{full} & 3 & 10/10 (72--100) & 0,324 & 53 \\
+\texttt{lean} & 2 & 10/10 (72--100) & 0,299 & 39 \\
+\texttt{lean} & 3 & 10/10 (72--100) & 0,327 & 54 \\
+\texttt{code} & 2 & \textbf{8/10 (49--94)} & 0,174 & 35 \\
+\texttt{code} & 3 & 10/10 (72--100) & 0,239 & 46 \\
+\bottomrule
+\end{tabularx}
+\fonte{elaborado pelo autor a partir de Anjos (\citeyear{anjos2026eval}), \estr{commit} \texttt{6b29ce3}, versão 2 das verificações.}
+\end{table}
+
+Ao todo, 58 das 60 execuções mantiveram as seis invariantes (89\% a 99\%), com 40 de 40 em \texttt{lean} e \texttt{full} (91\% a 100\%). As duas falhas são do modo \texttt{code}, em especificações que o validador aceitou e que falharam com a API em execução. Numa, a contagem de ingressos recebeu o filtro sem a chave \texttt{where}, e toda compra respondeu 500. Na outra, um \texttt{ensure} citava uma exceção do \estr{framework} cuja mensagem não podia ser montada ali, e um evento inexistente respondeu 500 em vez de 404. As duas são defeitos do afora e atingem uma garantia do \estr{runtime}, a de nunca responder 5xx. A amostra não distingue a rc.1 da beta.5 (40/40 contra 28/30, $p \approx 0{,}18$), nem o modo \texttt{code} dos outros dois no \estr{briefing}~2 ($p \approx 0{,}10$). A linha de base não rodou nessa versão; a referência continua sendo a da Tabela~\ref{tab:pareada}.
+
+\subsection{Custo da construção por agentes}\label{sec:custo}
+
+O custo mediano por execução do afora caiu a cada ciclo: de US\$~0,53 a 0,68 na beta.4 para 0,36 a 0,38 na beta.5 e, na rc.1, 0,30 a 0,34 em \texttt{lean} e \texttt{full} e 0,17 a 0,24 no modo \texttt{code}. Continua maior que o da linha de base, de 0,07 a 0,13: na rodada pareada, 2,9 vezes maior no \estr{briefing}~2 e 5,5 vezes no~3; o modo \texttt{code}, o mais barato, ainda custa 1,3 e 3,6 vezes a mediana dessa linha de base.
+
+O custo por execução não diz se a aplicação serve. O custo por aplicação correta, que é o custo total da célula dividido pelas execuções que mantiveram todas as invariantes, caiu no contexto \texttt{full} de US\$~3,75 para 0,44 e 0,32 no \estr{briefing}~2, e de 1,20 para 0,42 e 0,34 no~3. O primeiro valor, porém, está inflado pelo defeito da verificação de posse: com as 10 execuções corretas da re-pontuação, seria 0,75. Na linha de base, é de 0,13 a 0,14 no \estr{briefing}~2; no~3, não há valor a calcular, porque nenhuma das suas 30 execuções produziu uma aplicação correta por esse critério.
+
+A composição mostra para onde vai o dinheiro. Na beta.5, a escrita de \estr{cache} foi 54\% do custo, a leitura 28\% e a saída 19\%; 48\% do total ficava fora das chamadas de ferramenta. Em \texttt{lean} e \texttt{full} da rc.1, essa parte caiu para 12\%, e o maior peso passou a ser o resultado das ferramentas, que entra na conversa e é relido a cada turno: só as páginas do \texttt{afora\_docs} foram 49\% do custo, contra 27\% na beta.5. Elas cresceram também em valor, de US\$~0,11 para 0,16 por execução, ou seja, parte do que se economizou no contexto fixo voltou como leitura de documentação. O modo \texttt{code}, em que o programa do agente filtra o que volta à conversa, custou 49\% menos que o \texttt{full} no \estr{briefing}~2 e 26\% menos no~3.
 
 \subsection{Custo de revisão}\label{sec:revisao}
 
-Para medir o tamanho do que se revisa, cada linha da linha de base e do \texttt{afora.json} do \estr{briefing}~2 foi atribuída a uma garantia ou a nenhuma, numa classificação versionada que qualquer pessoa pode contestar (\path{tcc/metrics/review-cost.classes.json}). Como o \texttt{afora.json} tem um valor por linha, a Tabela~\ref{tab:revisao} também traz os caracteres não brancos.
+Para medir o tamanho do que se revisa, foi usado um par de aplicações do \estr{briefing}~2 anterior às rodadas acima, construído pelo Claude Opus 5.5 numa sessão com acesso ao repositório e às verificações; os dois lados passaram em todas elas. Cada linha da linha de base e do \texttt{afora.json} foi atribuída a uma garantia ou a nenhuma, numa classificação versionada, feita por um único avaliador (o mesmo modelo que construiu o par) e ainda sem uma segunda classificação independente, que qualquer pessoa pode contestar (\path{tcc/metrics/review-cost.classes.json}). Como o \texttt{afora.json} tem um valor por linha, a Tabela~\ref{tab:revisao} também traz os caracteres não brancos.
 
 \begin{table}[ht]
 \centering
-\caption{Linhas e caracteres dedicados a cada garantia (\textit{briefing} 2).}\label{tab:revisao}
+\caption{Linhas e caracteres dedicados a cada garantia (\textit{briefing} 2, um par de aplicações).}\label{tab:revisao}
 \small
 \renewcommand{\arraystretch}{1.1}
 \begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X rrrr}
@@ -357,40 +458,114 @@ O resultado é mais modesto que a tese sugeria. Em caracteres, as garantias ocup
 
 \subsection{Desempenho e uso real}\label{sec:desempenho}
 
-Garantias no \estr{runtime} têm custo. Nos \estr{benchmarks} versionados, que comparam o afora com nove bibliotecas sob as mesmas regras, a validação pura do afora ficou na faixa das mais usadas e, na maioria dos cenários, à frente do Zod. O caminho real de uma requisição, que constrói a entidade, levou de 1,9 a 2,7 vezes o tempo do Zod num objeto pequeno, e até 5,7 vezes sem transformação, em Bun e Node.js. Em escala, a requisição completa, sem rede, ficou entre 0,2 e 0,5~ms na mediana, de 1,6 a 6,3 vezes a forma enxuta, com armazenamentos diferentes nos dois lados \citep{anjos2026tcc}.
+Garantias no \estr{runtime} têm custo. A Tabela~\ref{tab:desempenho} reúne duas medições do mesmo código, feitas em máquinas diferentes. A validação pura do afora ficou à frente do Zod na maioria dos cenários. O caminho real de uma requisição, que constrói a entidade, custou de 1,8 a 3,0 vezes o tempo do Zod num objeto pequeno e, no pior caso, 8,2 vezes, num objeto sem transformações. A requisição completa, sem rede, ficou abaixo de 0,5~ms na mediana, mas levou de 1,6 a 6,9 vezes o tempo da forma enxuta, com armazenamentos diferentes nos dois lados.
+
+\begin{table}[ht]
+\centering
+\caption{Tempo do afora em relação à alternativa (1 = igual; menor é melhor).}\label{tab:desempenho}
+\footnotesize
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}X cc}
+\toprule
+Comparação & Medição 1 & Medição 2 \\
+\midrule
+\multicolumn{3}{l}{\textit{Entradas válidas, em relação ao Zod 4 (Bun 1.4.4, Node.js 22 e 24)}} \\
+Validação pura, objeto pequeno & 0,5--0,6 & 0,6--0,7 \\
+Entidade, objeto pequeno & 1,9--2,7 & 1,8--3,0 \\
+Entidade, corpo típico de API & 0,7--1,1 & 0,6--1,4 \\
+Entidade, objeto sem transformações & 2,2--5,7 & 1,9--8,2 \\
+\midrule
+\multicolumn{3}{l}{\textit{Requisição completa, em relação à forma enxuta (Bun 1.4.4, 300 a 3.000 registros)}} \\
+Criação (\texttt{POST}) & 1,6--3,7 & 1,7--3,9 \\
+Leitura (\texttt{GET}) & 2,2--6,3 & 2,2--6,9 \\
+\bottomrule
+\end{tabularx}
+\fonte{elaborado pelo autor; faixas das medianas, 27.0.0-rc.4. Medição 1 \citep{anjos2026tcc}: \estr{benchmarks} em AMD EPYC 9V74 (\texttt{82e24ea}) e requisições em Intel Xeon de 2,1~GHz. Medição 2: Intel Xeon de 2,3~GHz (\texttt{cc1dbc2}), arquivos \texttt{*-cc1dbc2} de \path{tcc/metrics/}.}
+\end{table}
 
 O afora roda em dois sistemas do autor, ambos escritos em grande parte com agentes. No CMS do \estr{site} do afora, o sistema usa o núcleo, mas não a saída HTTP, e três garantias voltam a ser código da aplicação. Na API do \estr{site} pessoal \citep{anjos2026site}, refeita sobre o afora, o código cresceu 27\%: lá não há um CRUD padrão, e sim casos de uso com regras próprias e um provedor de armazenamento que o afora não tinha. Repositórios e serviços viraram declarações, mas a unicidade passou a depender desse provedor, e um defeito nele só foi encontrado na revisão.
 
 % =====================================================================
 \section{Discussão}\label{sec:discussao}
 
-O argumento do trabalho é que o \estr{AI slop} resulta da assimetria entre gerar e verificar, e que \estr{frameworks} podem reduzi-la diminuindo o que precisa ser verificado. Os resultados sustentam parte dele. Uma garantia que vale por padrão não tem linha em que possa ser esquecida, e Finifter e Wagner (\citeyear{finifter2011}) mostram que proteções automáticas funcionam onde as manuais falham; no experimento, as cinco garantias se mantiveram sem implementação, contra 140 linhas de código na linha de base (Tabela~\ref{tab:revisao}, sem a capacidade). O texto que o revisor lê encolhe três vezes em caracteres, e a pergunta dele muda de ``o que foi esquecido em cada \estr{handler}?'' para ``o modelo e as declarações estão certos?''. O que o trabalho não mostra é que um agente sem o afora esqueceria as garantias: na única execução, ele não esqueceu.
+O argumento do trabalho é que o \estr{AI slop} resulta da assimetria entre gerar e verificar, e que \estr{frameworks} podem reduzi-la diminuindo o que precisa ser verificado. Os resultados sustentam parte dele. Uma garantia que vale por padrão não tem linha em que possa ser esquecida, e Finifter e Wagner (\citeyear{finifter2011}) mostram que proteções automáticas funcionam onde as manuais falham; aqui, as quatro garantias do \estr{runtime} valeram em 116 das 118 execuções do afora que produziram uma aplicação, e as duas exceções são defeitos do próprio \estr{framework}, que a avaliação revelou (Seção~\ref{sec:ciclo2}). No par da Tabela~\ref{tab:revisao}, o texto dedicado às garantias encolhe três vezes em caracteres, e a pergunta do revisor muda de ``o que foi esquecido em cada \estr{handler}?'' para ``o modelo e as declarações estão certos?''.
+
+Os mesmos resultados delimitam o argumento. Se o pedido enumera as garantias, o agente as implementa sem o \estr{framework}, e na primeira rodada fez isso melhor do que declarando-as no afora. O benefício apareceu quando o pedido se calou, nas duas rodadas com linha de base, e foi medido em uma garantia, a recusa de chaves não declaradas. O que o \estr{runtime} oferece, portanto, não é capacidade que falte ao agente, mas independência do pedido: a garantia vale mesmo que ninguém se lembre de escrevê-la.
+
+\subsection{O que os três ciclos mostram}\label{sec:trajetoria}
+
+Cada rodada apontou um problema concreto, e a seguinte mediu o produto depois da correção (Tabela~\ref{tab:trajetoria}). Na primeira, o agente errou onde o afora não o orientava: um nome de campo que ele não via, uma opção cujo efeito o guia não explicava e um operador que faltava. Na segunda, o problema passou a ser o contexto; na terceira, a leitura de documentação e duas regras ausentes no validador. Para quem programa por agentes, o guia, os avisos e os nomes são parte da interface tanto quanto os tipos.
+
+\begin{table}[ht]
+\centering
+\caption{Trajetória do afora nos três ciclos. Cada par de valores é \textit{briefing} 2 / \textit{briefing} 3.}\label{tab:trajetoria}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabularx}{\linewidth}{l >{\raggedright\arraybackslash}X l >{\centering\arraybackslash}p{2.1cm} >{\centering\arraybackslash}p{1.9cm} >{\centering\arraybackslash}p{1.9cm}}
+\toprule
+Ciclo & O que mudou no produto & Contexto & Todas as invariantes & Custo mediano (US\$) & Custo por correta (US\$) \\
+\midrule
+beta.4 & Ponto de partida & \texttt{full} & 2/15 / 8/15\textsuperscript{a} & 0,53 / 0,68 & 3,75\textsuperscript{a} / 1,20 \\
+\addlinespace
+beta.5 & Guia de posse e transação, operadores de ordem e aviso (\estr{issues} 424 a 426) & \texttt{full} & 14/15 / 14/15 & 0,38 / 0,36 & 0,44 / 0,42 \\
+\addlinespace
+rc.1 & Contexto fixo menor e & \texttt{full} & 10/10 / 10/10 & 0,34 / 0,32 & 0,32 / 0,34 \\
+ & sugestões nos erros (beta.6); & \texttt{lean} & 10/10 / 10/10 & 0,30 / 0,33 & 0,30 / 0,35 \\
+ & correções e modo \texttt{code} & \texttt{code} & 8/10 / 10/10 & 0,17 / 0,24 & 0,21 / 0,23 \\
+\bottomrule
+\end{tabularx}
+\fonte{elaborado pelo autor a partir de Anjos (\citeyear{anjos2026eval}, \citeyear{anjos2026changelog}). \textsuperscript{a}Medido com a versão 1 das verificações; re-pontuado com a posse corrigida, 10/15 e US\$~0,75.}
+\end{table}
+
+A leitura tem limites. Parte do salto entre a beta.4 e a beta.5 no \estr{briefing}~2 é correção da verificação, e não do produto (nota a), e a diferença entre a beta.5 e a rc.1 cabe no acaso. Além disso, a melhora aconteceu no mesmo domínio que orientou as correções. Ela mostra que o ciclo de avaliar e corrigir funciona, não que o resultado se repita em outro produto.
+
+Os mesmos dados indicam os caminhos de melhoria, e o que motiva cada um:
+\begin{enumerate}
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+  \item \textbf{Documentação em trechos.} O \texttt{afora\_docs} deve devolver seções em vez de páginas inteiras, e o guia curto, deixar de remeter à referência completa (\estr{issue} 465), porque essa leitura é metade do custo em \texttt{lean} e \texttt{full}.
+  \item \textbf{Modo \texttt{code} como caminho principal,} depois que as suas duas falhas virarem regras do validador (\estr{issues} 459 e 460): é o contexto mais barato e o único que falhou na rc.1.
+  \item \textbf{Um segundo domínio,} que o guia não descreva: é o teste contra o sobreajuste.
+  \item \textbf{Linha de base na mesma rodada, outro modelo e SQLite} (\estr{issue} 415): a rc.1 não teve linha de base, e a capacidade só foi medida em memória.
+  \item \textbf{Outros \estr{frameworks} nas mesmas condições,} porque a única comparação foi com Hono e Zod.
+  \item \textbf{Um estudo com usuários externos,} porque tempo de revisão e uso por terceiros não foram medidos.
+\end{enumerate}
 
 \subsection{Os limites da tese}\label{sec:limites}
 
-O primeiro limite está dentro das próprias garantias: as que valem por declaração só protegem o que foi declarado. Um agente que esquece o \texttt{owner} de uma operação produz uma rota que qualquer usuário autenticado alcança. A omissão fica visível no modelo, e a ferramenta \texttt{afora\_project} aponta operações sem acesso declarado ao lado de outras que o declaram; ela não aponta, porém, uma operação com \texttt{access} e sem \texttt{owner}, nem uma aplicação em que nenhuma operação declara acesso. Além disso, o afora não impede um agente de modelar mal o domínio. A autorização rica (papéis, permissões que dependem do estado, regras entre entidades) fica no código do caso de uso, assim como os adaptadores que a aplicação escreve, como mostrou o provedor do \estr{site} pessoal. Como alertam Weinberger \etal{} (\citeyear{weinberger2011}), a automação protege apenas o que cobre. A tese, portanto, não é que o afora elimina o \estr{slop}, mas que o empurra para onde a revisão humana é insubstituível: o modelo e as regras do negócio, onde os LLMs se mostraram mais fracos \citep{camara2023}.
+O primeiro limite está dentro das próprias garantias: as que valem por declaração só protegem o que foi declarado. A avaliação o mostrou na prática: 12 de 30 especificações da primeira rodada passaram na validação e, ainda assim, deixaram vender além da capacidade. Um agente que esquece o \texttt{owner} de uma operação produz uma rota que qualquer usuário autenticado alcança. A omissão fica visível no modelo, e a ferramenta \texttt{afora\_project} aponta operações sem acesso declarado ao lado de outras que o declaram; ela não aponta, porém, uma operação com \texttt{access} e sem \texttt{owner}, nem uma aplicação em que nenhuma operação declara acesso, e o aviso criado no segundo ciclo só cobre transações. Além disso, o afora não impede um agente de modelar mal o domínio. A autorização rica (papéis, permissões que dependem do estado, regras entre entidades) fica no código do caso de uso, assim como os adaptadores que a aplicação escreve, como mostrou o provedor do \estr{site} pessoal. Como alertam Weinberger \etal{} (\citeyear{weinberger2011}), a automação protege apenas o que cobre. A tese, portanto, não é que o afora elimina o \estr{slop}, mas que o empurra para onde a revisão humana é insubstituível: o modelo e as regras do negócio, onde os LLMs se mostraram mais fracos \citep{camara2023}.
 
-\subsection{Ameaças à validade}
+\subsection{Ameaças à validade}\label{sec:ameacas}
 
-O pesquisador é o desenvolvedor do artefato, e o relato das gerações anteriores é retrospectivo. O experimento tem uma execução por lado, e o \estr{briefing}~3 não tem resultados. Os dois lados estão contaminados: a linha de base foi escrita pela mesma sessão que acabara de escrever as verificações, a partir de um \estr{briefing} que enumerava as garantias, e o lado do afora teve ainda um ensaio prévio. O mesmo modelo construiu o experimento, escreveu os CRUDs da Tabela~\ref{tab:volume}, classificou as linhas da Tabela~\ref{tab:revisao} e ajudou a redigir o texto; por isso, todo número vem de um \estr{script} versionado e reexecutável. O custo de revisão foi medido em linhas e caracteres, não em tempo. O uso real é do próprio autor, e a evidência vem de domínios simples; regras de negócio mais ricas podem exigir mais código fora das declarações.
+\textbf{Construção.} As invariantes foram escolhidas pelo autor do afora e coincidem com o que ele oferece; recusar com 4xx, em vez de descartar a chave, é uma política, e é o padrão do afora. Em memória, o provedor do afora executa uma transação por vez, e a capacidade mede apenas se a opção foi ligada; na linha de base, uma leitura e uma escrita sem espera entre elas não se intercalam, e por isso o seu 15/15 diz pouco. SQLite e outros bancos não foram testados. Uma das cinco verificações de chaves não declaradas não discrimina: ela compra um ingresso de um evento já esgotado, e o 422 resultante conta como recusa. O custo de revisão foi medido em linhas e caracteres, não em tempo.
+
+\textbf{Validade interna.} Os lados não são idênticos: o do afora leva o guia no \estr{prompt}, com ou sem o catálogo, enquanto a linha de base depende do que o modelo já sabe de Hono e Zod. O piloto, anterior ao plano da primeira rodada, já mostrava o afora falhando em posse e capacidade. Os três ciclos usam o mesmo domínio, e o guia foi corrigido a partir dele: descreve justamente o caso testado, o de lugares vendidos contra uma capacidade, e há risco de sobreajuste. Na comparação pareada, os lados rodaram em disparos separados, e o plano da linha de base foi publicado quando o resultado do afora já era conhecido. A rodada da rc.1 não teve linha de base nem plano publicado antes, e reúne as mudanças de duas versões. As duas execuções sem aplicação da beta.5 são um modo de falha do lado do afora, e não só do roteiro, porque enviar uma especificação inteira em JSON faz parte da interface avaliada. O custo depende de como o roteiro monta o contexto e dos preços usados: é uma estimativa a partir do uso registrado, não a cobrança real.
+
+\textbf{Validade externa.} A avaliação cobre um modelo e um produto, com 15 execuções por célula nas duas primeiras versões e 10 na rc.1; os intervalos são largos, e nada se conclui sobre outros modelos ou bancos. O modo \texttt{code} é experimental, e os seus números podem não valer para a forma final. O artigo reúne medições de versões diferentes: volume, custo de revisão e desempenho são da 27.0.0-rc.4 e não foram repetidos na 27.1. O uso real é do próprio autor, em domínios simples; regras de negócio mais ricas podem exigir mais código fora das declarações.
+
+\textbf{Autoria.} O pesquisador é o desenvolvedor do artefato, e o relato das gerações anteriores é retrospectivo. Um modelo da mesma família construiu o par da Tabela~\ref{tab:revisao}, escreveu os CRUDs da Tabela~\ref{tab:volume}, classificou as linhas e ajudou a redigir o texto; por isso, os números vêm de arquivos versionados que podem ser conferidos.
 
 % =====================================================================
 \section{Conclusão}\label{sec:conclusao}
 
-Este trabalho apresentou o afora, um \estr{framework} para \estr{backends} em TypeScript que mantém no \estr{runtime} garantias que, em outras ferramentas, dependem de quem escreve a aplicação. O objetivo geral foi atingido no que diz respeito ao artefato: o produto está publicado, em \estr{release candidate} da primeira versão estável, e mantém invariantes de segurança e consistência, parte por padrão e parte a partir de declarações do modelo. As garantias foram identificadas na literatura e na experiência com o Roastery (objetivo~1); a \estr{blueprint} passou a ser a fonte única do modelo (objetivo~2); as garantias viraram comportamento do \estr{runtime} (objetivo~3); e a aplicação pode ser descrita em \texttt{afora.json} e escrita por agentes via MCP (objetivo~4). Na avaliação (objetivo~5), um CRUD padrão coube em 3,6 vezes menos caracteres que uma forma enxuta; um agente construiu pelo MCP um \estr{backend} que manteve as garantias, assim como a linha de base; o texto dedicado às garantias encolheu três vezes, mas não o da autorização; e construir entidades pequenas custou várias vezes o tempo do Zod.
+Este trabalho apresentou o afora, um \estr{framework} para \estr{backends} em TypeScript que mantém no \estr{runtime} garantias que, em outras ferramentas, dependem de quem escreve a aplicação. O objetivo geral foi atingido no que diz respeito ao artefato: o produto está publicado, com a primeira versão estável (27.0.0) em 1\textordmasculine{} de dezembro de 2026, e mantém invariantes de segurança e consistência, parte por padrão e parte a partir de declarações do modelo. As garantias foram identificadas na literatura e na experiência com o Roastery (objetivo~1); a \estr{blueprint} passou a ser a fonte única do modelo (objetivo~2); as garantias viraram comportamento do \estr{runtime} (objetivo~3); e a aplicação pode ser descrita em \texttt{afora.json} e escrita por agentes via MCP (objetivo~4). Na avaliação (objetivo~5), um CRUD padrão coube em 3,6 vezes menos caracteres, mas uma API real cresceu 27\%; o texto dedicado às garantias encolheu três vezes, mas não o da autorização; e construir entidades pequenas custou várias vezes o tempo do Zod.
 
-A trajetória do produto mostra três deslocamentos: de cerimônia a declaração, de convenção a garantia e de quarenta repositórios a um contrato. A contribuição central é um princípio de projeto, apoiado por trabalhos anteriores sobre proteções automáticas em \estr{frameworks} web: \textbf{o que não pode ser esquecido não deve depender de ser lembrado}. Saber se esse princípio torna o código de agentes mais seguro na prática exige uma avaliação em lote, cujo protocolo já está pronto. Como trabalhos futuros, propõem-se: executar esse lote, com o \estr{briefing}~3 e uma linha de base escrita sem acesso às verificações; transformar em avisos da especificação as declarações que um agente pode esquecer, como uma operação sem \texttt{owner}; conduzir um estudo com desenvolvedores externos, medindo tempo de construção, defeitos e tempo de revisão; reduzir o custo de construção de entidades; e avaliar o \estr{framework} em domínios com regras de negócio e de autorização mais ricas.
+A avaliação com agentes, em três ciclos, sustenta três afirmações, para um modelo, um domínio e um banco em memória. O que está no \estr{runtime} valeu em 116 das 118 execuções que produziram uma aplicação, e as duas exceções são defeitos do \estr{framework} já identificados; outras duas execuções não produziram nenhuma. O que depende da especificação melhorou com a orientação do produto: posse e capacidade falharam na primeira rodada e, depois das correções, entre as execuções com aplicação, só a capacidade voltou a falhar, numa delas, e por efeito de um dos defeitos do \estr{framework}: toda compra respondeu 500. E a vantagem sobre o código que o mesmo agente escreve sem o afora apareceu quando o pedido não listava as garantias, e foi medida numa única invariante; quando o pedido as listava, a linha de base foi melhor na primeira rodada, equivalente na segunda e mais barata nas duas.
+
+A trajetória do produto mostra três deslocamentos: de cerimônia a declaração, de convenção a garantia e de quarenta repositórios a um contrato. A contribuição central é um princípio de projeto, apoiado por trabalhos anteriores sobre proteções automáticas em \estr{frameworks} web: \textbf{o que não pode ser esquecido não deve depender de ser lembrado}. A avaliação acrescenta a ele uma condição: o que ainda precisa ser declarado deve ser visível para quem declara.
+
+A trajetória resume o estado do trabalho. O afora já garante, sem depender do pedido, a recusa de chaves não declaradas, e mantém as demais garantias do que foi declarado. Entre os ciclos, as execuções com todas as invariantes foram de 10 em 30 para 58 em 60, parte por correção da verificação, e o custo mediano por execução, de US\$~0,53 a 0,68 para 0,30 a 0,34 nos contextos \texttt{full} e \texttt{lean}. Construir com ele, porém, ainda custa mais que escrever sem ele, e construir entidades pequenas continua mais lento que validar com o Zod. Os trabalhos futuros seguem, em ordem de prioridade, os caminhos da Seção~\ref{sec:trajetoria}: entregar a documentação em trechos; levar as duas falhas do modo \texttt{code} ao validador e torná-lo o caminho principal; repetir a avaliação num domínio que o guia não descreva; rodar os dois lados juntos, com outro modelo e SQLite; comparar com outros \estr{frameworks}; e conduzir um estudo com desenvolvedores externos, medindo tempo de construção, defeitos e tempo de revisão. À parte deles, fica a redução do custo de construção de entidades.
 
 % =====================================================================
 \section*{Declaração de Uso de Inteligência Artificial}
 
-Conforme a Portaria CNPq nº 2.664/2026 e o Art. 12 das Normas de TCC, declara-se o uso das seguintes ferramentas de IA generativa:
+Conforme a Portaria CNPq n\textordmasculine{} 2.664/2026 e o Art. 12 das Normas de TCC, declara-se o uso das seguintes ferramentas de IA generativa:
 \begin{enumerate}
-  \item \textbf{Desenvolvimento do produto.} Claude Code (Anthropic), com os modelos Claude Opus 5.5, Claude Fable 5.2 e Claude Sonnet 5.5, e Codex (OpenAI). Finalidade: escrever, sob a direção e a revisão do autor, parte do código-fonte, dos testes e da documentação do afora; dos 577 \estr{commits} entre 5 e 18 de novembro de 2026, 388 têm coautoria de um modelo Claude e 9 do Codex.
-  \item \textbf{Redação e revisão do texto.} Claude (Anthropic), modelo Claude Opus 5.5. Finalidades: estruturar e redigir versões do texto a partir de um texto-base do autor, conferir referências e afirmações contra o código e as fontes, montar o arquivo \LaTeX{} no modelo da SBC e reduzir o texto ao limite das Normas.
-  \item \textbf{Medições e avaliação.} Claude Opus 5.5, no Claude Code e no Claude. Finalidades: escrever e executar os \estr{scripts} de \path{tcc/metrics/}, as formas de CRUD da Tabela~\ref{tab:volume} e a classificação da Tabela~\ref{tab:revisao}, e construir, como objeto do experimento, o \estr{backend} e a linha de base da Seção~\ref{sec:invariantes}.
+  \item \textbf{Desenvolvimento do produto.} Claude Code (Anthropic), com os modelos Claude Opus 5.5, Claude Fable 5.2 e Claude Sonnet 5.5, e Codex (OpenAI). Finalidade: escrever, sob a direção e a revisão do autor, parte do código-fonte, dos testes e da documentação do afora; dos 1.163 \estr{commits} do ramo principal entre 5 de novembro e 15 de dezembro de 2026 (até o \texttt{4484c82}), 842 têm coautoria de um modelo Claude e 9 do Codex.
+  \item \textbf{Redação e revisão do texto.} Claude (Anthropic), modelos Claude Opus 5.5 e Claude Fable 5.2. Finalidades: estruturar e redigir versões do texto a partir de um texto-base do autor, conferir referências e afirmações contra o código e as fontes, montar o arquivo \LaTeX{} no modelo da SBC, incorporar os resultados da avaliação com agentes e criticar o plano dessa revisão. O Claude Fable 5.2 incorporou a esta versão os dados da 27.1.0-rc.1 e da linha de base pareada.
+  \item \textbf{Medições e avaliação.} Claude Opus 5.5, no Claude Code e no Claude. Finalidades: escrever e executar os \estr{scripts} de \path{tcc/metrics/}, as formas de CRUD da Tabela~\ref{tab:volume} e a classificação da Tabela~\ref{tab:revisao}, e construir o par de aplicações da Seção~\ref{sec:revisao}. Claude Sonnet 5.5, pela API, como objeto do experimento: construir as aplicações das Seções~\ref{sec:invariantes} e~\ref{sec:ciclo2}. Claude Fable 5.2: escrever o \estr{script} \path{tcc/metrics/eval-v4.py}, conferir com ele os números das três rodadas e calcular os intervalos e os testes exatos.
 \end{enumerate}
-Todo número citado vem de um arquivo versionado e reexecutável, e os resultados desfavoráveis foram mantidos. O autor é responsável pelo conteúdo final do trabalho.
+Todo número citado vem de um arquivo versionado ou é calculado a partir dele, e os resultados desfavoráveis foram mantidos. O autor é responsável pelo conteúdo final do trabalho.
 
 % =====================================================================
 \renewcommand{\refname}{Referências}
@@ -411,7 +586,19 @@ ANJOS, A. R. \textbf{Roastery CMS}: repositórios da organização roastery-cms.
 ANJOS, A. R. \textbf{hoyasumii.dev}: portfólio e painel de conteúdo. [\textit{S. l.}]: GitHub, 2026. Disponível em: \url{https://github.com/Hoyasumii/Hoyasumii}. Acesso em: 22 nov. 2026.
 
 \bibitem[{Anjos}(2026d)]{anjos2026tcc}
-ANJOS, A. R. \textbf{Da cerimônia à declaração}: o afora e as garantias de \textit{runtime} para \textit{backends} TypeScript escritos por pessoas e agentes de IA. Relatório técnico (versão estendida). Aracaju: Universidade Tiradentes, 2026. Disponível em: \url{https://github.com/Hoyasumii/tcc-afora}. Acesso em: 23 nov. 2026.
+ANJOS, A. R. \textbf{Da cerimônia à declaração}: o afora e as garantias de \textit{runtime} para \textit{backends} TypeScript escritos por pessoas e agentes de IA. Relatório técnico (versão estendida). Aracaju: Universidade Tiradentes, 2026. Disponível em: \url{https://github.com/Hoyasumii/tcc-afora}. Acesso em: 15 dez. 2026.
+
+\bibitem[{Anjos}(2026e)]{anjos2026eval}
+ANJOS, A. R. \textbf{A backend built by an agent, with an invariant evaluation}: README.md e eval/RESULTS.md do exemplo agent-built. [\textit{S. l.}]: GitHub, 15 dez. 2026. Execuções 49359647447, 49455377711, 49538538236 (linha de base pareada), 49619497076, 49619503684 e 49619513978 do GitHub Actions. Disponível em: \url{https://github.com/afora-framework/core/tree/c07391e/examples/agent-built}. Acesso em: 15 dez. 2026.
+
+\bibitem[{Anjos}(2026f)]{anjos2026plano}
+ANJOS, A. R. \textbf{Run the agent-built evaluation with N runs and publish the measured results}. Issue 325 do repositório afora-framework/core, com os planos das rodadas da 27.1.0-beta.4 e da 27.1.0-beta.5. [\textit{S. l.}]: GitHub, dez. 2026. Disponível em: \url{https://github.com/afora-framework/core/issues/325}. Acesso em: 15 dez. 2026.
+
+\bibitem[{Anjos}(2026g)]{anjos2026transcripts}
+ANJOS, A. R. \textbf{Agent-built evaluation transcripts}, 14 e 15 dez. 2026. [\textit{S. l.}]: GitHub, dez. 2026. Disponível em: \url{https://github.com/afora-framework/core/releases/tag/eval-agent-built-2026-12-14}, \url{https://github.com/afora-framework/core/releases/tag/eval-agent-built-2026-12-15}, \url{https://github.com/afora-framework/core/releases/tag/eval-agent-built-2026-12-15-baseline} e \url{https://github.com/afora-framework/core/releases/tag/eval-agent-built-27.1.0-rc.1}. Acesso em: 15 dez. 2026.
+
+\bibitem[{Anjos}(2026h)]{anjos2026changelog}
+ANJOS, A. R. \textbf{Changelog}: versões 27.1.0-beta.5, 27.1.0-beta.6 e 27.1.0-rc.1 do afora. [\textit{S. l.}]: GitHub, 15 dez. 2026. Disponível em: \url{https://github.com/afora-framework/core/blob/b3c6854/CHANGELOG.md}. Acesso em: 15 dez. 2026.
 
 \bibitem[{Ash}(2026)]{ash2026}
 ASH FRAMEWORK. \textbf{What is Ash?}. Documentação oficial. [\textit{S. l.}], 2026. Disponível em: \url{https://hexdocs.pm/ash/what-is-ash.html}. Acesso em: 22 nov. 2026.
@@ -498,7 +685,7 @@ TYPEBOX. \textbf{TypeBox}: JSON Schema type builder with static type resolution 
 VENABLE, J.; PRIES-HEJE, J.; BASKERVILLE, R. FEDS: a framework for evaluation in design science research. \textbf{European Journal of Information Systems}, v. 25, n. 1, p. 77--89, 2016. DOI: 10.1057/ejis.2014.36.
 
 \bibitem[{Vero \etal}(2025)]{vero2025}
-VERO, M.; MÜNDLER, N.; CHIBOTARU, V.; RAYCHEV, V.; BAADER, M.; JOVANOVIĆ, N.; HE, J.; VECHEV, M. BaxBench: can LLMs generate correct and secure backends? \textit{In}: INTERNATIONAL CONFERENCE ON MACHINE LEARNING, 42., 2025, Vancouver. \textbf{Proceedings} [...]. [\textit{S. l.}]: PMLR, 2025. (Proceedings of Machine Learning Research, v. 267). Disponível em: \url{https://arxiv.org/abs/2502.11844}. Acesso em: 19 nov. 2026.
+VERO, M.; MÜNDLER, N.; CHIBOTARU, V.; RAYCHEV, V.; BAADER, M.; JOVANOVI\'C, N.; HE, J.; VECHEV, M. BaxBench: can LLMs generate correct and secure backends? \textit{In}: INTERNATIONAL CONFERENCE ON MACHINE LEARNING, 42., 2025, Vancouver. \textbf{Proceedings} [...]. [\textit{S. l.}]: PMLR, 2025. (Proceedings of Machine Learning Research, v. 267). Disponível em: \url{https://arxiv.org/abs/2502.11844}. Acesso em: 19 nov. 2026.
 
 \bibitem[{Weinberger \etal}(2011)]{weinberger2011}
 WEINBERGER, J.; SAXENA, P.; AKHAWE, D.; FINIFTER, M.; SHIN, R.; SONG, D. A systematic analysis of XSS sanitization in web application frameworks. \textit{In}: ATLURI, V.; DIAZ, C. (ed.). \textbf{Computer Security -- ESORICS 2011}. Berlin, Heidelberg: Springer, 2011. p. 150--171. (Lecture Notes in Computer Science, v. 6879). DOI: 10.1007/978-3-642-23822-2\_9.
